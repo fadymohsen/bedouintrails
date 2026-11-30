@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { FaArrowRight } from "react-icons/fa";
 import styles from "./contact.module.scss";
 
@@ -9,7 +9,9 @@ type Status = "idle" | "loading" | "success" | "error";
 
 export default function ContactForm() {
   const t = useTranslations();
+  const locale = useLocale();
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [website, setWebsite] = useState(""); // honeypot
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(e: React.FormEvent) {
@@ -20,7 +22,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, locale, website }),
       });
       if (!res.ok) throw new Error();
       setStatus("success");
@@ -71,6 +73,17 @@ export default function ContactForm() {
         placeholder={t("whatsapp_number")}
         value={form.phone}
         onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+      />
+      {/* Honeypot: hidden from people, tempting to bots. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
       />
       <label htmlFor="contact-message" className="sr-only">{t("your_message")}</label>
       <textarea
