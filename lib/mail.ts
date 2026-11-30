@@ -1,16 +1,32 @@
 import "server-only";
 import { Resend } from "resend";
+import nodemailer from "nodemailer";
 import { SITE_URL } from "@/lib/seo";
 import { CONTACT_CONFIRMATION } from "@/lib/mail-i18n";
 import type { Locale } from "@/lib/i18n/config";
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+// Nodemailer talks to Resend's SMTP service. Same API key as the Resend SDK:
+// SMTP username is always "resend", the password is the API key.
+const SMTP_PORT = Number(process.env.SMTP_PORT ?? 465);
+const smtp = process.env.RESEND_API_KEY
+  ? nodemailer.createTransport({
+      host: process.env.SMTP_HOST ?? "smtp.resend.com",
+      port: SMTP_PORT,
+      secure: SMTP_PORT === 465,
+      auth: { user: "resend", pass: process.env.RESEND_API_KEY },
+      connectionTimeout: 8_000,
+      greetingTimeout: 8_000,
+      socketTimeout: 15_000,
+    })
+  : null;
 const FROM = process.env.MAIL_FROM ?? "Bedouin Trails <no-reply@bedouintrails.com>";
 const SITE_EMAIL = process.env.SITE_EMAIL ?? "info@bedouintrails.com";
 const CONTACT_INBOX = process.env.CONTACT_INBOX_EMAIL ?? SITE_EMAIL;
 const INFO_FROM = `Bedouin Trails <${SITE_EMAIL}>`;
 
-type SendPayload = Parameters<NonNullable<typeof resend>["emails"]["send"]>[0];
+type SendPayload = { from: string; to: string; replyTo?: string; subject: string; html: string };
 
 // Visitor-supplied text goes into HTML emails: always escape it.
 function escapeHtml(value: string): string {
@@ -27,15 +43,25 @@ function oneLine(value: string, max = 120): string {
   return value.replace(/[\r\n]+/g, " ").trim().slice(0, max);
 }
 
-// Sends via Resend and THROWS if the email was not accepted (the SDK returns
-// `{ error }` instead of throwing). Only error name/message are ever surfaced:
+// Sends through Nodemailer (Resend SMTP). If SMTP fails for any reason it falls
+// back to the Resend API, so a mail-transport problem alone never drops a
+// message. THROWS only if both fail. Only error codes/messages are logged:
 // no keys, no recipients, no message bodies.
 async function deliver(payload: SendPayload): Promise<void> {
-  if (!resend) {
+  if (!resend || !smtp) {
     if (process.env.NODE_ENV === "production") throw new Error("Email is not configured (RESEND_API_KEY is missing).");
     console.log(`[mail:dev] ${payload.subject}`);
     return;
   }
+
+  try {
+    await smtp.sendMail(payload);
+    return;
+  } catch (err) {
+    const e = err as { code?: string; message?: string };
+    console.error(`[mail] SMTP send failed (${e.code ?? "no code"}): ${e.message ?? "unknown"}. Falling back to the Resend API.`);
+  }
+
   const { error } = await resend.emails.send(payload);
   if (error) throw new Error(`Resend rejected the email (${error.name}): ${error.message}`);
 }

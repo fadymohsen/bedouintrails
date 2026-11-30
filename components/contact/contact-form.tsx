@@ -50,6 +50,8 @@ export default function ContactForm() {
             type="text"
             placeholder={t("full_name")}
             required
+            minLength={2}
+            maxLength={100}
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
           />
@@ -71,6 +73,8 @@ export default function ContactForm() {
         id="contact-phone"
         type="tel"
         placeholder={t("whatsapp_number")}
+        minLength={6}
+        maxLength={20}
         value={form.phone}
         onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
       />
@@ -90,6 +94,8 @@ export default function ContactForm() {
         id="contact-message"
         placeholder={t("your_message")}
         required
+        minLength={10}
+        maxLength={2000}
         rows={6}
         value={form.message}
         onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
