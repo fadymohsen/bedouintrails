@@ -58,7 +58,7 @@ export default async function WhiteDesertVsWadiRumPage() {
         about: [{ "@type": "Place", name: "White Desert National Park", sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park" }],
         speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
         inLanguage: locale,
-      }) } />
+      }) }} />
       <Breadcrumbs
         items={[
           { name: t("breadcrumb_home"), url: `${SITE_URL}/${locale}` },

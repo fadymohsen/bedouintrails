@@ -58,7 +58,7 @@ export default async function PackingGuidePage() {
         about: [{ "@type": "Place", name: "White Desert National Park", sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park" }],
         speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
         inLanguage: locale,
-      }) } />
+      }) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "HowTo",
