@@ -9,7 +9,7 @@ import PageHero from "@/components/page-hero/page-hero";
 import BlogsFilterGrid from "@/components/blogs/blogs-filter-grid";
 import type { BlogCardData } from "@/components/blogs/blogs-filter-grid";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -24,8 +24,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords: t("meta_keywords_blogs"),
     alternates: buildAlternates("/blogs", locale),
-    openGraph: { title, description, url, images: [`${SITE_URL}/img/hero-blogs.webp`] },
-    twitter: { card: "summary_large_image", title, description, images: [`${SITE_URL}/img/hero-blogs.webp`] },
+    openGraph: {
+      title,
+      description,
+      url,
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
+      images: [`${SITE_URL}/img/hero-blogs.webp`],
+    },
+    twitter: { card: "summary_large_image", site: "@bedouintrailseg", title, description, images: [`${SITE_URL}/img/hero-blogs.webp`] },
   };
 }
 
@@ -91,8 +98,8 @@ export default async function BlogsIndexPage() {
       )}
       <Breadcrumbs
         items={[
-          { name: "Home", url: `${SITE_URL}/${locale}` },
-          { name: "Blogs", url: `${SITE_URL}/${locale}/blogs` },
+          { name: t("home"), url: `${SITE_URL}/${locale}` },
+          { name: t("blogs"), url: `${SITE_URL}/${locale}/blogs` },
         ]}
       />
 

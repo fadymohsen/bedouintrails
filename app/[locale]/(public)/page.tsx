@@ -16,7 +16,7 @@ import FaqAccordion from "@/components/faq-accordion/faq-accordion";
 import ScrollReveal from "@/components/scroll-reveal/scroll-reveal";
 import styles from "@/components/home/home.module.scss";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -35,10 +35,13 @@ export async function generateMetadata() {
       title,
       description,
       url,
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
       images: [`${SITE_URL}/og-image.jpg`],
     },
     twitter: {
       card: "summary_large_image" as const,
+      site: "@bedouintrailseg",
       title,
       description,
       images: [`${SITE_URL}/og-image.jpg`],
@@ -375,7 +378,7 @@ export default async function HomePage() {
       )}
 
       <ScrollReveal as="div" className={styles.socialSection}>
-        <h2 className={styles.socialHandle}>@the.white.and.black.desert</h2>
+        <h2 className={styles.socialHandle}>@bedouintrailseg</h2>
         <div className={styles.socialGrid}>
           <a className={styles.socialTile} target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/bedouintrailseg">
             <Image src="/img/social-1.webp" alt="White Desert dunes at sunset" loading="lazy" width={300} height={400} style={{ objectFit: "cover", objectPosition: "40% center", borderRadius: "20px" }} />

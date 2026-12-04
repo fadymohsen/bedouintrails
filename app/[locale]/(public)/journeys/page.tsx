@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n/config";
 import Breadcrumbs from "@/components/breadcrumbs/breadcrumbs";
 import JourneysFilterGrid from "@/components/journeys/journeys-filter-grid";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -20,9 +20,17 @@ export async function generateMetadata(): Promise<Metadata> {
     title, description,
     keywords: t("meta_keywords_journeys"),
     alternates: buildAlternates("/journeys", locale),
-    openGraph: { title, description, url, images: [`${SITE_URL}/img/hero-journeys.webp`] },
+    openGraph: {
+      title,
+      description,
+      url,
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
+      images: [`${SITE_URL}/img/hero-journeys.webp`],
+    },
     twitter: {
       card: "summary_large_image",
+      site: "@bedouintrailseg",
       title,
       description,
       images: [`${SITE_URL}/img/hero-journeys.webp`],

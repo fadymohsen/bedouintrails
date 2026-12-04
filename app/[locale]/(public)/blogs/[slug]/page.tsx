@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n/config";
 import BlogLayout from "@/components/blogs/blog-layout";
 import RelatedTripsForBlog from "@/components/related-trips-for-blog/related-trips-for-blog";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const blogs = await listPublishedBlogs();
@@ -40,9 +40,15 @@ export async function generateMetadata({
   const metaDescription = localize(blog.metaDescriptionEn ?? "", blog.metaDescriptionAr, locale, blog.metaDescriptionI18n as Record<string, string> | null) || title;
   const url = `${SITE_URL}/${locale}/blogs/${slug}`;
 
+  const primaryKw = Array.isArray(blog.primaryKeywords) ? (blog.primaryKeywords as string[]).join(", ") : "";
+  const secondaryKw = Array.isArray(blog.secondaryKeywords) ? (blog.secondaryKeywords as string[]).join(", ") : "";
+  const keywords = [primaryKw, secondaryKw].filter(Boolean).join(", ") || undefined;
+
   return {
     title: `${metaTitle} | Bedouin Trails`,
     description: metaDescription,
+    keywords,
+    authors: [{ name: blog.author || "Bedouin Trails" }],
     alternates: buildAlternates(`/blogs/${slug}`, locale),
     openGraph: {
       title: metaTitle,
@@ -50,9 +56,12 @@ export async function generateMetadata({
       images: [`${SITE_URL}${getLocalFallbackImage(blog.image)}`],
       url,
       type: "article",
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
     },
     twitter: {
       card: "summary_large_image",
+      site: "@bedouintrailseg",
       title: metaTitle,
       description: metaDescription,
       images: [`${SITE_URL}${getLocalFallbackImage(blog.image)}`],

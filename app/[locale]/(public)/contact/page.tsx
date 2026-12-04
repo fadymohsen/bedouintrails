@@ -6,7 +6,7 @@ import PageHero from "@/components/page-hero/page-hero";
 import ContactForm from "@/components/contact/contact-form";
 import styles from "@/components/contact/contact.module.scss";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -20,8 +20,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title, description,
     keywords: t("meta_keywords_contact"),
     alternates: buildAlternates("/contact", locale),
-    openGraph: { title, description, url, images: [`${SITE_URL}/img/hero-contact.webp`] },
-    twitter: { card: "summary_large_image", title, description, images: [`${SITE_URL}/img/hero-contact.webp`] },
+    openGraph: {
+      title,
+      description,
+      url,
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
+      images: [`${SITE_URL}/img/hero-contact.webp`],
+    },
+    twitter: { card: "summary_large_image", site: "@bedouintrailseg", title, description, images: [`${SITE_URL}/img/hero-contact.webp`] },
   };
 }
 

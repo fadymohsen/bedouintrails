@@ -8,7 +8,7 @@ import RelatedGuides from "@/components/guides/related-guides";
 import styles from "@/components/guides/guides.module.scss";
 
 import type { Locale } from "@/lib/i18n/config";
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 const PATH = "/white-desert-egypt";
 export const revalidate = 86400;
 
@@ -23,6 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: buildAlternates(PATH, locale),
     openGraph: {
       type: "article",
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
       title: t("guide_wd_og_title"),
       description: t("guide_wd_og_desc"),
       url,
@@ -30,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
+      site: "@bedouintrailseg",
       title: t("guide_wd_twitter_title"),
       description: t("guide_wd_twitter_desc"),
       images: [`${SITE_URL}/img/white-desert-camping.webp`],

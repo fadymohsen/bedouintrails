@@ -11,7 +11,7 @@ import PageHero from "@/components/page-hero/page-hero";
 import ScrollReveal from "@/components/scroll-reveal/scroll-reveal";
 import styles from "@/components/about/about.module.scss";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -25,8 +25,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords: t("meta_keywords_about"),
     alternates: buildAlternates("/about", locale),
-    openGraph: { title, description, url: `${SITE_URL}/${locale}/about`, images: [`${SITE_URL}/img/hero-about.webp`] },
-    twitter: { card: "summary_large_image", title, description, images: [`${SITE_URL}/img/hero-about.webp`] },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_URL}/${locale}/about`,
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
+      images: [`${SITE_URL}/img/hero-about.webp`],
+    },
+    twitter: { card: "summary_large_image", site: "@bedouintrailseg", title, description, images: [`${SITE_URL}/img/hero-about.webp`] },
   };
 }
 

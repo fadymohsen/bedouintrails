@@ -8,7 +8,7 @@ import PageHero from "@/components/page-hero/page-hero";
 import FaqAccordionMulti from "@/components/faq-page/faq-accordion-multi";
 import styles from "@/components/faq-page/faq-page.module.scss";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export const revalidate = 86400;
 
@@ -22,8 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
     title, description,
     keywords: t("meta_keywords_faq"),
     alternates: buildAlternates("/faq", locale),
-    openGraph: { title, description, url, images: [`${SITE_URL}/img/hero-faq.webp`] },
-    twitter: { card: "summary_large_image", title, description, images: [`${SITE_URL}/img/hero-faq.webp`] },
+    openGraph: {
+      title,
+      description,
+      url,
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
+      images: [`${SITE_URL}/img/hero-faq.webp`],
+    },
+    twitter: { card: "summary_large_image", site: "@bedouintrailseg", title, description, images: [`${SITE_URL}/img/hero-faq.webp`] },
   };
 }
 
@@ -52,8 +59,8 @@ export default async function FaqPage() {
     <div className={styles.faq}>
       <Breadcrumbs
         items={[
-          { name: "Home", url: `${SITE_URL}/${locale}` },
-          { name: "FAQ", url: `${SITE_URL}/${locale}/faq` },
+          { name: t("home"), url: `${SITE_URL}/${locale}` },
+          { name: t("faq"), url: `${SITE_URL}/${locale}/faq` },
         ]}
       />
       {faqJsonLd && (

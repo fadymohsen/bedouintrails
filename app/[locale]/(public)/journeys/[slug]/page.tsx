@@ -25,7 +25,7 @@ import TripReviewForm from "@/components/trip-reviews/trip-review-form";
 import reviewStyles from "@/components/trip-reviews/trip-reviews.module.scss";
 import styles from "@/components/trip-detail/trip-detail.module.scss";
 
-import { SITE_URL, buildAlternates } from "@/lib/seo";
+import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const traps = await prisma.trap.findMany({
@@ -70,9 +70,12 @@ export async function generateMetadata({
       images: [image],
       url,
       type: "article",
+      locale: ogLocale(locale),
+      alternateLocale: ogAlternateLocales(locale),
     },
     twitter: {
       card: "summary_large_image",
+      site: "@bedouintrailseg",
       title: trip.metaTitle || name,
       description: trip.metaDescription || name,
       images: [image],
@@ -140,6 +143,13 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
       description: `${trip.duration} days from ${interfaceFrom} to ${interfaceTo}`,
     },
     provider: { "@type": "TravelAgency", name: "Bedouin Trails", url: SITE_URL },
+    offers: {
+      "@type": "Offer",
+      url,
+      availability: "https://schema.org/InStock",
+      validFrom: new Date().toISOString().split("T")[0],
+      seller: { "@type": "TravelAgency", name: "Bedouin Trails", url: SITE_URL },
+    },
     inLanguage: locale,
     ...(trip.rate > 0 && reviews.length > 0
       ? {

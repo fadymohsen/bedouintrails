@@ -15,6 +15,10 @@ const websiteJsonLd = {
   "@type": "WebSite",
   name: "Bedouin Trails",
   url: SITE_URL,
+  potentialAction: {
+    "@type": "ReadAction",
+    target: [`${SITE_URL}/en/journeys`, `${SITE_URL}/en/articles`],
+  },
 };
 
 const organizationJsonLd = {
@@ -54,6 +58,30 @@ const organizationJsonLd = {
     { "@type": "Place", name: "Bahariya Oasis" },
     { "@type": "Place", name: "Western Desert, Egypt" },
   ],
+  knowsAbout: [
+    "Egypt desert safari",
+    "White Desert National Park",
+    "Bahariya Oasis",
+    "Western Desert Egypt",
+    "camel trekking",
+    "desert camping",
+    "Sahara expeditions",
+    "desert yoga retreat",
+    "stargazing Egypt",
+    "Jara Cave",
+    "Crystal Mountain Egypt",
+    "Black Desert Egypt",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Egypt Desert Safari Tours",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "TouristTrip", name: "White Desert Safari Tour" } },
+      { "@type": "Offer", itemOffered: { "@type": "TouristTrip", name: "Camel Trek Egypt" } },
+      { "@type": "Offer", itemOffered: { "@type": "TouristTrip", name: "Multi-Day Desert Expedition" } },
+      { "@type": "Offer", itemOffered: { "@type": "TouristTrip", name: "Desert Yoga Retreat" } },
+    ],
+  },
   sameAs: [
     "https://www.instagram.com/bedouintrailseg",
     "https://www.facebook.com/bedouintrails",
@@ -89,6 +117,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@bedouintrailseg",
     images: ["/og-image.jpg"],
   },
 };
@@ -110,6 +139,10 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={dir}>
       <head>
+        {/* Resource hints for performance */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         <Script
           id="gtm-script"
           strategy="afterInteractive"
