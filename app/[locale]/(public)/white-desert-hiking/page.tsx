@@ -65,6 +65,8 @@ export default async function WhiteDesertHikingPage() {
       author: { "@type": "Organization", name: "Bedouin Trails" },
       datePublished: "2026-09-19",
       dateModified: "2026-09-19",
+      sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park",
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
       inLanguage: locale,
     },
     {

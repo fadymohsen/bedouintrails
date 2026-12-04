@@ -132,6 +132,10 @@ export default async function HomePage() {
           "@context": "https://schema.org",
           "@type": "FAQPage",
           inLanguage: locale,
+          speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: ["h1", "h2", "h3"],
+          },
           mainEntity: homeFaqs.map((item) => ({
             "@type": "Question",
             name: item.question,

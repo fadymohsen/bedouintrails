@@ -66,6 +66,8 @@ export default async function SiwaOasisTourPage() {
         addressRegion: "Matrouh Governorate",
       },
       datePublished: "2026-08-24",
+      sameAs: "https://en.wikipedia.org/wiki/Siwa_Oasis",
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
       dateModified: "2026-08-24",
       inLanguage: locale,
     },

@@ -60,6 +60,8 @@ export default async function DesertTrekkingEgyptPage() {
       author: { "@type": "Organization", name: "Bedouin Trails" },
       datePublished: "2025-01-15",
       dateModified: "2026-09-19",
+      sameAs: "https://en.wikipedia.org/wiki/Western_Desert_(Egypt)",
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
       inLanguage: locale,
     },
     {

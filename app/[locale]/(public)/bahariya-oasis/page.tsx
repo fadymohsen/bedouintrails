@@ -54,6 +54,8 @@ export default async function BahariyaOasisPage() {
     address: { "@type": "PostalAddress", addressCountry: "EG", addressRegion: "Giza Governorate" },
     touristType: ["Adventure seekers", "Nature lovers", "Culture enthusiasts"],
     isAccessibleForFree: false,
+    sameAs: "https://en.wikipedia.org/wiki/Bahariya_Oasis",
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
     author: { "@type": "Organization", name: "Bedouin Trails" },
     datePublished: "2025-01-15",
     dateModified: "2026-08-30",

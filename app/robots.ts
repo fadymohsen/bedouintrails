@@ -10,7 +10,26 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/admin", "/auth", "/api", "/*/book", "/*/profile", "/*/my-journeys"],
       },
+      // Explicitly allow major AI crawlers — signals GEO-readiness and
+      // ensures AI answer engines (ChatGPT, Perplexity, Gemini, Claude) can
+      // index the full site content.
+      {
+        userAgent: [
+          "GPTBot",          // OpenAI ChatGPT
+          "ChatGPT-User",    // OpenAI real-time browsing
+          "anthropic-ai",    // Anthropic Claude training
+          "ClaudeBot",       // Anthropic Claude browsing
+          "PerplexityBot",   // Perplexity AI
+          "Googlebot-Extended", // Google Gemini / AI Overviews extended
+          "Applebot-Extended",  // Apple Siri / Spotlight AI
+          "YouBot",          // You.com AI
+          "Amazonbot",       // Amazon Alexa AI
+          "cohere-ai",       // Cohere AI
+        ],
+        allow: "/",
+        disallow: ["/admin", "/auth", "/api"],
+      },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/llms.txt`],
   };
 }

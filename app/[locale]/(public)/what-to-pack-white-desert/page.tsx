@@ -55,8 +55,10 @@ export default async function PackingGuidePage() {
         author: { "@type": "Organization", name: "Bedouin Trails" },
         datePublished: "2025-01-15",
         dateModified: "2026-07-26",
+        about: [{ "@type": "Place", name: "White Desert National Park", sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park" }],
+        speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
         inLanguage: locale,
-      }) }} />
+      }) } />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "HowTo",

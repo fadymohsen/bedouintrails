@@ -57,6 +57,8 @@ export default async function WhiteDesertEgyptPage() {
     address: { "@type": "PostalAddress", addressCountry: "EG", addressRegion: "New Valley Governorate" },
     author: { "@type": "Organization", name: "Bedouin Trails" },
     datePublished: "2025-01-15",
+    sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park",
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
     dateModified: "2026-09-19",
     inLanguage: locale,
   };

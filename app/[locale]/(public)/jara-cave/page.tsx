@@ -56,6 +56,8 @@ export default async function JaraCavePage() {
       geo: { "@type": "GeoCoordinates", latitude: "27.55", longitude: "28.65" },
       touristType: ["History enthusiasts", "Adventure seekers", "Archaeologists"],
       datePublished: "2025-01-15",
+      sameAs: "https://en.wikipedia.org/wiki/Djara_Cave",
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
       dateModified: "2026-08-24",
       inLanguage: locale,
     },

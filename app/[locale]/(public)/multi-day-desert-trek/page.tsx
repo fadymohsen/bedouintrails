@@ -56,6 +56,8 @@ export default async function MultiDayDesertTrekPage() {
     author: { "@type": "Organization", name: "Bedouin Trails" },
     datePublished: "2025-01-15",
     dateModified: "2026-07-26",
+    about: [{ "@type": "Place", name: "Western Desert, Egypt", sameAs: "https://en.wikipedia.org/wiki/Western_Desert_(Egypt)" }],
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
     inLanguage: locale,
   };
 

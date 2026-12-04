@@ -56,6 +56,8 @@ export default async function CrystalMountainPage() {
     touristType: ["Nature lovers", "Photographers", "Adventure seekers"],
     author: { "@type": "Organization", name: "Bedouin Trails" },
     datePublished: "2025-01-15",
+    sameAs: "https://en.wikipedia.org/wiki/Crystal_Mountain_(Egypt)",
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
     dateModified: "2026-08-30",
     inLanguage: locale,
   };

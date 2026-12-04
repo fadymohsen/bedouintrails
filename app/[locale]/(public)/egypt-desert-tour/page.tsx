@@ -57,6 +57,8 @@ export default async function EgyptDesertTourPage() {
     author: { "@type": "Organization", name: "Bedouin Trails" },
     datePublished: "2026-08-30",
     dateModified: "2026-08-30",
+    about: [{ "@type": "Place", name: "Western Desert, Egypt", sameAs: "https://en.wikipedia.org/wiki/Western_Desert_(Egypt)" }],
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
     inLanguage: locale,
   };
 
