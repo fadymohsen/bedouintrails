@@ -27,6 +27,10 @@ export default function ContactForm() {
       if (!res.ok) throw new Error();
       setStatus("success");
       setForm({ name: "", email: "", phone: "", message: "" });
+      if (typeof window !== "undefined") {
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        (window as any).dataLayer.push({ event: "form_submit", form_name: "contact" });
+      }
     } catch {
       setStatus("error");
     }

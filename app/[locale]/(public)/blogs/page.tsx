@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = t("meta_desc_blogs");
   const url = `${SITE_URL}/${locale}/blogs`;
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: t("meta_keywords_blogs"),
     alternates: buildAlternates("/blogs", locale),

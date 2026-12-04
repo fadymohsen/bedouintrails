@@ -44,6 +44,7 @@ const STATIC_PATHS = [
   "/desert-safety-guide",
   "/stargazing-western-desert",
   "/western-desert-egypt-guide",
+  "/private-desert-safari-egypt",
 ];
 
 // Stable lastModified per path — prevents every static page from appearing
@@ -81,6 +82,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/desert-safety-guide": "2026-07-26",
   "/stargazing-western-desert": "2026-07-26",
   "/western-desert-egypt-guide": "2026-07-26",
+  "/private-desert-safari-egypt": "2026-12-04",
 };
 
 function priority(path: string): { priority: string; changefreq: string } {

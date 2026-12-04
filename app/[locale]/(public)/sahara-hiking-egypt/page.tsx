@@ -20,7 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("guide_hiking_title"),
     description: t("guide_hiking_meta_desc"),
     keywords: t("guide_hiking_meta_keywords"),
-    alternates: buildAlternates(PATH, locale),
+    alternates: {
+      // Canonical points to the hub page — /desert-trekking-egypt has the same search intent
+      // and broader authority. This avoids keyword cannibalization.
+      canonical: `${SITE_URL}/${locale}/desert-trekking-egypt`,
+      languages: buildAlternates("/desert-trekking-egypt", locale).languages,
+    },
     openGraph: {
       type: "article",
       locale: ogLocale(locale),

@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = t("meta_title_about");
   const description = t("meta_desc_about");
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: t("meta_keywords_about"),
     alternates: buildAlternates("/about", locale),

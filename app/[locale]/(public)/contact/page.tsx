@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = t("meta_desc_contact");
   const url = `${SITE_URL}/${locale}/contact`;
   return {
-    title, description,
+    title: { absolute: title }, description,
     keywords: t("meta_keywords_contact"),
     alternates: buildAlternates("/contact", locale),
     openGraph: {
@@ -75,7 +75,7 @@ export default async function ContactPage() {
           <p>{t("contact_experience_text")}</p>
 
           <div className={styles.infoLinks}>
-            <a href="https://wa.link/qtrpve/" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20desert%20tours.%20Ref%3A%20EN-CONTACT" target="_blank" rel="noopener noreferrer">
               <FaWhatsapp size={20} /> +20 10 02717380
             </a>
             <a href="mailto:info@bedouintrails.com">
@@ -95,7 +95,7 @@ export default async function ContactPage() {
           <div className={styles.socialRow}>
             <a
               className={styles.socialButton}
-              href="https://wa.link/qtrpve/"
+              href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20desert%20tours.%20Ref%3A%20EN-CONTACT"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"

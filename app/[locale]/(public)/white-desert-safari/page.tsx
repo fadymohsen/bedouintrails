@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const url = `${SITE_URL}/${locale}${PATH}`;
   return {
-    title: t("guide_wdsafari_title"),
+    title: { absolute: t("guide_wdsafari_title") },
     description: t("guide_wdsafari_meta_desc"),
     keywords: t("guide_wdsafari_meta_keywords"),
     alternates: buildAlternates(PATH, locale),

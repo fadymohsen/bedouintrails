@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = t("meta_desc_faq");
   const url = `${SITE_URL}/${locale}/faq`;
   return {
-    title, description,
+    title: { absolute: title }, description,
     keywords: t("meta_keywords_faq"),
     alternates: buildAlternates("/faq", locale),
     openGraph: {

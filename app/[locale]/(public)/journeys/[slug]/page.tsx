@@ -19,6 +19,7 @@ import TripDayViewer from "@/components/trip-detail/trip-day-viewer";
 import TripCarousel from "@/components/carousel/trip-carousel";
 import Card from "@/components/card/card";
 import RelatedBlogs from "@/components/related-blogs/related-blogs";
+import RelatedGuides from "@/components/guides/related-guides";
 import ReviewCarousel from "@/components/carousel/review-carousel";
 import { TestimonialCard } from "@/components/rating-card/rating-card";
 import TripReviewForm from "@/components/trip-reviews/trip-review-form";
@@ -198,7 +199,7 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
           <div className={styles.bookingCard}>
             <h2>{t("have_questions_about_trip")}</h2>
             <p>{t("contact_us_now")}</p>
-            <a target="_blank" href="https://wa.link/qtrpve/" className={styles.whatsappLink} rel="noopener noreferrer">
+            <a target="_blank" href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20this%20tour.%20Ref%3A%20EN-TOURS" className={styles.whatsappLink} rel="noopener noreferrer">
               <FaWhatsapp size={22} />
               <span>+20 10 02717380</span>
             </a>
@@ -257,6 +258,12 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
         heading={t("related_blogs_title") || "Travel Guides"}
         ctaLabel={t("read_story") || "Read Story"}
       />
+      <RelatedGuides guides={[
+        { href: "/white-desert-safari", labelKey: "rg_white_safari" },
+        { href: "/bahariya-oasis", labelKey: "rg_bahariya" },
+        { href: "/egypt-desert-tour", labelKey: "rg_desert_tour" },
+        { href: "/white-desert-tour-from-cairo", labelKey: "rg_white_tour" },
+      ]} />
     </div>
   );
 }

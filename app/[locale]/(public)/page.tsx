@@ -27,7 +27,7 @@ export async function generateMetadata() {
   const description = t("meta_desc_home");
   const url = `${SITE_URL}/${locale}`;
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: t("meta_keywords_home"),
     alternates: buildAlternates("/", locale),
@@ -144,64 +144,9 @@ export default async function HomePage() {
         }
       : null;
 
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    name: "Bedouin Trails",
-    url: SITE_URL,
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
-    image: `${SITE_URL}/img/western-desert-hero.webp`,
-    description:
-      "Egyptian desert safari tour company based in Giza, organizing White Desert safari tours, camel treks, desert trekking, and multi-day desert tours from Giza to Bahariya Oasis and the Western Desert.",
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "EG",
-      addressLocality: "Giza",
-      addressRegion: "Giza Governorate",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 28.3458203,
-      longitude: 28.8724705,
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+20-10-02717380",
-      contactType: "reservations",
-      availableLanguage: ["English", "Arabic"],
-    },
-    inLanguage: locale,
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "08:00",
-        closes: "22:00",
-      },
-    ],
-    priceRange: "$$",
-    currenciesAccepted: "EGP, USD, EUR",
-    paymentAccepted: "Cash, Credit Card",
-    areaServed: [
-      { "@type": "Place", name: "Egypt" },
-      { "@type": "Place", name: "White Desert National Park" },
-      { "@type": "Place", name: "Bahariya Oasis" },
-      { "@type": "Place", name: "Western Desert, Egypt" },
-    ],
-    sameAs: [
-      "https://www.instagram.com/bedouintrailseg",
-      "https://www.facebook.com/bedouintrails",
-      "https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
-    ],
-  };
-
   return (
     <main className={styles.home}>
-      <h1 className="sr-only">{t("meta_title_home")}</h1>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
+      <h1 className="sr-only">{t("h1_home")}</h1>
       {faqJsonLd && (
         <script
           type="application/ld+json"

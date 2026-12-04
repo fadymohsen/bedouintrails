@@ -46,13 +46,14 @@ export default function Footer() {
               <Link href="/white-desert-safari">{t("guide_wdsafari_breadcrumb")}</Link>
               <Link href="/white-desert-hiking">{t("guide_wdhike_breadcrumb")}</Link>
               <Link href="/siwa-oasis-tour">{t("guide_siwa_breadcrumb")}</Link>
+              <Link href="/private-desert-safari-egypt">{t("guide_private_breadcrumb")}</Link>
             </nav>
           </div>
 
           <div className={styles.col}>
             <h5 className={styles.colTitle}>{t("contact_us")}</h5>
             <div className={styles.contactLinks}>
-              <a href="https://wa.link/qtrpve/" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20desert%20tours.%20Ref%3A%20EN-CONTACT" target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp /> +20 10 02717380
               </a>
               <a href="mailto:info@bedouintrails.com">
@@ -72,7 +73,7 @@ export default function Footer() {
         <div className={styles.socialIcons}>
           <a
             className={styles.socialButton}
-            href="https://wa.link/qtrpve/"
+            href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20desert%20tours.%20Ref%3A%20EN-CONTACT"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"

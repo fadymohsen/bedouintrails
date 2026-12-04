@@ -27,7 +27,7 @@ const C = {
   warnText: "#8A5A00",
 };
 
-const WHATSAPP_URL = "https://wa.link/qtrpve/";
+const WHATSAPP_URL = "https://wa.me/201002717380";
 const WHATSAPP_LABEL = "+20 10 02717380";
 const SITE_EMAIL = process.env.SITE_EMAIL ?? "info@bedouintrails.com";
 

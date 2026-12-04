@@ -8,6 +8,7 @@ import { getLocalFallbackImage } from "@/lib/image-fallback";
 import type { Locale } from "@/lib/i18n/config";
 import BlogLayout from "@/components/blogs/blog-layout";
 import RelatedTripsForBlog from "@/components/related-trips-for-blog/related-trips-for-blog";
+import RelatedGuides from "@/components/guides/related-guides";
 
 import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
@@ -113,6 +114,12 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         heading={t("related_trips_title") || "Related Trips"}
         ctaLabel={t("view_trip") || "View Trip"}
       />
+      <RelatedGuides guides={[
+        { href: "/white-desert-egypt", labelKey: "rg_white_desert" },
+        { href: "/bahariya-oasis", labelKey: "rg_bahariya" },
+        { href: "/white-desert-safari", labelKey: "rg_white_safari" },
+        { href: "/egypt-desert-tour", labelKey: "rg_desert_tour" },
+      ]} />
     </>
   );
 }
