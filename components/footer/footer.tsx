@@ -81,7 +81,7 @@ export default function Footer() {
           </a>
           <a
             className={styles.socialButton}
-            href="https://www.instagram.com/the.white.and.black.desert?igsh=aHdjbzB6ajJ5dTBk"
+            href="https://www.instagram.com/bedouintrailseg"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"

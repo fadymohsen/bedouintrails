@@ -182,7 +182,7 @@ export default async function HomePage() {
       { "@type": "Place", name: "Western Desert, Egypt" },
     ],
     sameAs: [
-      "https://www.instagram.com/the.white.and.black.desert",
+      "https://www.instagram.com/bedouintrailseg",
       "https://www.facebook.com/profile.php?id=61587717913002",
       "https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
     ],
@@ -377,13 +377,13 @@ export default async function HomePage() {
       <ScrollReveal as="div" className={styles.socialSection}>
         <h2 className={styles.socialHandle}>@the.white.and.black.desert</h2>
         <div className={styles.socialGrid}>
-          <a className={styles.socialTile} target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/the.white.and.black.desert?igsh=aHdjbzB6ajJ5dTBk">
+          <a className={styles.socialTile} target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/bedouintrailseg">
             <Image src="/img/social-1.webp" alt="White Desert dunes at sunset" loading="lazy" width={300} height={400} style={{ objectFit: "cover", objectPosition: "40% center", borderRadius: "20px" }} />
           </a>
-          <a className={styles.socialTile} target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/the.white.and.black.desert?igsh=aHdjbzB6ajJ5dTBk">
+          <a className={styles.socialTile} target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/bedouintrailseg">
             <Image src="/img/social-2.webp" alt="Desert meditation in the White Desert" loading="lazy" width={300} height={400} style={{ objectFit: "cover", borderRadius: "20px" }} />
           </a>
-          <a className={styles.socialTile} target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/the.white.and.black.desert?igsh=aHdjbzB6ajJ5dTBk">
+          <a className={styles.socialTile} target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/bedouintrailseg">
             <Image src="/img/social-3.webp" alt="Travelers exploring the Black Desert at sunset" loading="lazy" width={300} height={400} style={{ objectFit: "cover", borderRadius: "20px" }} />
           </a>
         </div>
@@ -391,7 +391,7 @@ export default async function HomePage() {
           className={styles.pillButton}
           target="_blank"
           rel="noopener noreferrer"
-          href="https://www.instagram.com/the.white.and.black.desert?igsh=aHdjbzB6ajJ5dTBk"
+          href="https://www.instagram.com/bedouintrailseg"
         >
           <FaInstagram /> {t("follow_us")}
         </a>

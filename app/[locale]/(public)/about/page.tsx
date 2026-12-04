@@ -69,7 +69,7 @@ export default async function AboutPage() {
         { "@type": "Place", name: "Western Desert, Egypt" },
       ],
       sameAs: [
-        "https://www.instagram.com/the.white.and.black.desert",
+        "https://www.instagram.com/bedouintrailseg",
         "https://www.facebook.com/profile.php?id=61587717913002",
         "https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
       ],
