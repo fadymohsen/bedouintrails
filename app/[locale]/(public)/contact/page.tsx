@@ -50,7 +50,7 @@ export default async function ContactPage() {
       },
       sameAs: [
         "https://www.instagram.com/bedouintrailseg",
-        "https://www.facebook.com/profile.php?id=61587717913002",
+        "https://www.facebook.com/bedouintrails",
         "https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
       ],
     },
@@ -106,7 +106,7 @@ export default async function ContactPage() {
             </a>
             <a
               className={styles.socialButton}
-              href="https://www.facebook.com/profile.php?id=61587717913002"
+              href="https://www.facebook.com/bedouintrails"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"

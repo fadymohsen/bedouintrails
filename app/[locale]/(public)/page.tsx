@@ -183,7 +183,7 @@ export default async function HomePage() {
     ],
     sameAs: [
       "https://www.instagram.com/bedouintrailseg",
-      "https://www.facebook.com/profile.php?id=61587717913002",
+      "https://www.facebook.com/bedouintrails",
       "https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
     ],
   };

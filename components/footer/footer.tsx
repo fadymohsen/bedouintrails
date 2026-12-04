@@ -90,7 +90,7 @@ export default function Footer() {
           </a>
           <a
             className={styles.socialButton}
-            href="https://www.facebook.com/profile.php?id=61587717913002"
+            href="https://www.facebook.com/bedouintrails"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
