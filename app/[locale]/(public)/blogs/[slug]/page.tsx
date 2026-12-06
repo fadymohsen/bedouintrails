@@ -10,7 +10,7 @@ import BlogLayout from "@/components/blogs/blog-layout";
 import RelatedTripsForBlog from "@/components/related-trips-for-blog/related-trips-for-blog";
 import RelatedGuides from "@/components/guides/related-guides";
 
-import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
+import { SITE_URL, buildAlternates, getTranslatedLocales, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const blogs = await listPublishedBlogs();
@@ -36,6 +36,20 @@ export async function generateMetadata({
   if (!blog) return {};
 
   const locale = (await getLocale()) as Locale;
+  const translatedLocales = getTranslatedLocales(blog);
+
+  // This locale has no translation — consolidate with the EN page.
+  // Set canonical → EN, noindex, and omit full hreflang to avoid signalling
+  // duplicate content on a locale that serves English fallback text.
+  if (!translatedLocales.includes(locale)) {
+    return {
+      title: `${blog.metaTitleEn || blog.titleEn} | Bedouin Trails`,
+      description: blog.metaDescriptionEn || blog.titleEn,
+      robots: { index: false, follow: false },
+      alternates: { canonical: `${SITE_URL}/en/blogs/${slug}` },
+    };
+  }
+
   const title = localize(blog.titleEn, blog.titleAr, locale, blog.titleI18n as Record<string, string> | null);
   const metaTitle = localize(blog.metaTitleEn ?? "", blog.metaTitleAr, locale, blog.metaTitleI18n as Record<string, string> | null) || title;
   const metaDescription = localize(blog.metaDescriptionEn ?? "", blog.metaDescriptionAr, locale, blog.metaDescriptionI18n as Record<string, string> | null) || title;
@@ -50,7 +64,7 @@ export async function generateMetadata({
     description: metaDescription,
     keywords,
     authors: [{ name: blog.author || "Bedouin Trails" }],
-    alternates: buildAlternates(`/blogs/${slug}`, locale),
+    alternates: buildAlternates(`/blogs/${slug}`, locale, translatedLocales),
     openGraph: {
       title: metaTitle,
       description: metaDescription,

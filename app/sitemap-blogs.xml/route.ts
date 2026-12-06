@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
-import { locales } from "@/lib/i18n/config";
+import { getTranslatedLocales } from "@/lib/seo";
 import {
   buildEntry,
   wrapUrlset,
@@ -14,8 +14,9 @@ import {
 /**
  * Blogs sitemap — /sitemap-blogs.xml
  *
- * One <url> per published blog post × 9 locales, with a <image:image> entry
- * for each blog's cover image so Google can index blog photos from the sitemap.
+ * One <url> per published blog post × translated locales only.
+ * Locales that serve English fallback content are excluded so Google does
+ * not receive sitemap signals for untranslated duplicate pages.
  */
 export async function GET() {
   const blogs = await prisma.blog.findMany({
@@ -23,6 +24,8 @@ export async function GET() {
     select: {
       slug: true,
       titleEn: true,
+      titleAr: true,
+      titleI18n: true,
       image: true,
       updatedAt: true,
       publishedAt: true,
@@ -30,29 +33,29 @@ export async function GET() {
     orderBy: { publishedAt: "desc" },
   });
 
-  const entries: SitemapEntry[] = blogs.map((blog) => {
-    const imageUrl = toAbsoluteImageUrl(blog.image);
-    const images: SitemapImage[] = imageUrl
-      ? [
-          {
-            url: imageUrl,
-            title: blog.titleEn,
-            caption: `${blog.titleEn} — Bedouin Trails desert safari blog`,
-          },
-        ]
-      : [];
+  const urlBlocks = blogs
+    .flatMap((blog) => {
+      const imageUrl = toAbsoluteImageUrl(blog.image);
+      const images: SitemapImage[] = imageUrl
+        ? [
+            {
+              url: imageUrl,
+              title: blog.titleEn,
+              caption: `${blog.titleEn} — Bedouin Trails desert safari blog`,
+            },
+          ]
+        : [];
 
-    return {
-      path: `/blogs/${blog.slug}`,
-      lastModified: blog.updatedAt,
-      changefreq: "monthly",
-      priority: "0.7",
-      images,
-    };
-  });
+      const entry: SitemapEntry = {
+        path: `/blogs/${blog.slug}`,
+        lastModified: blog.updatedAt,
+        changefreq: "monthly",
+        priority: "0.7",
+        images,
+      };
 
-  const urlBlocks = entries
-    .flatMap((entry) => locales.map((locale) => buildEntry(locale, entry)))
+      return getTranslatedLocales(blog).map((locale) => buildEntry(locale, entry));
+    })
     .join("\n");
 
   return new Response(wrapUrlset(urlBlocks), { headers: XML_HEADERS });

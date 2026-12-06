@@ -4,10 +4,37 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://bedouintrails.com"
 ).replace(/\/+$/, "");
 
-export function buildAlternates(path: string, locale: string) {
+/**
+ * Returns every locale for which a blog post has translated content.
+ * English is always included; Arabic requires a non-empty titleAr; all
+ * other locales require an entry in the titleI18n JSON object.
+ */
+export function getTranslatedLocales(blog: {
+  titleAr?: string | null;
+  titleI18n?: unknown;
+}): string[] {
+  return locales.filter((loc) => {
+    if (loc === "en") return true;
+    if (loc === "ar") return !!blog.titleAr;
+    const i18n = blog.titleI18n as Record<string, string> | null | undefined;
+    return !!(i18n?.[loc]);
+  });
+}
+
+/**
+ * Builds the Next.js `alternates` metadata block.
+ * Pass `includedLocales` to restrict hreflang to a subset (e.g. only
+ * locales that have actual translated content for a blog post).
+ */
+export function buildAlternates(
+  path: string,
+  locale: string,
+  includedLocales?: readonly string[],
+) {
   const suffix = path === "/" ? "" : path;
+  const supported = includedLocales ?? locales;
   const languages: Record<string, string> = {};
-  for (const loc of locales) {
+  for (const loc of supported) {
     languages[loc] = `${SITE_URL}/${loc}${suffix}`;
   }
   languages["x-default"] = `${SITE_URL}/en${suffix}`;
