@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
     { source: "/blogs/:slug", destination: "/en/blogs/:slug", permanent: true },
 
     // ── Dead Framer journey slugs — redirect to best matching active trip ─
+    { source: "/:locale/journeys/8-days-7-nights-ancient-desert-trails-hiking-camel-trekking", destination: "/:locale/journeys/8-days-hiking-program", permanent: true },
+    { source: "/:locale/journeys/3-days-2-nights-black-and-white-desert-classic-camping", destination: "/:locale/journeys/3-days-black-and-white-desert-camp", permanent: true },
+    // Framer numeric-suffix URL (ID appended to slug)
+    { source: "/:locale/journeys/2-days--1-night-white--black-desert-camping-adventure-1787237760724", destination: "/:locale/journeys/2-days-black-white-desert-camping", permanent: true },
     { source: "/:locale/journeys/two-nights-camping-in-the-black-and-white-desert", destination: "/:locale/journeys/2-days-black-white-desert-camping", permanent: true },
     { source: "/:locale/journeys/3-nights-and-4-days-in-siwa-oasis", destination: "/:locale/journeys/4-days-siwa-oasis-desert-culture-tour", permanent: true },
     { source: "/:locale/journeys/black-and-white-desert-and-jar-cave", destination: "/:locale/journeys/3-days-black-and-white-desert-jara-cave-camp", permanent: true },
