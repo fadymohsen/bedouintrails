@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/auth", "/api", "/*/book", "/*/profile", "/*/my-journeys"],
+        disallow: ["/admin", "/auth", "/api", "/*/book", "/*/profile", "/*/my-journeys", "/_next/static/"],
       },
       // Explicitly allow major AI crawlers — signals GEO-readiness and
       // ensures AI answer engines (ChatGPT, Perplexity, Gemini, Claude) can
