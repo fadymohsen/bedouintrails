@@ -28,14 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title: t("guide_private_og_title"),
       description: t("guide_private_og_desc"),
       url,
-      images: [`${SITE_URL}/img/white-desert-private-tour.webp`],
+      images: [`${SITE_URL}/img/hero-white-desert-safari.webp`],
     },
     twitter: {
       card: "summary_large_image",
       site: "@bedouintrailseg",
       title: t("guide_private_twitter_title"),
       description: t("guide_private_twitter_desc"),
-      images: [`${SITE_URL}/img/white-desert-private-tour.webp`],
+      images: [`${SITE_URL}/img/hero-white-desert-safari.webp`],
     },
   };
 }
@@ -50,7 +50,7 @@ export default async function PrivateDesertSafariPage() {
     name: "Private Desert Safari Egypt",
     description: "Private desert safari tours in Egypt's White Desert and Western Desert. Fully customizable private group tours departing from Cairo or Giza with experienced Bedouin guides.",
     url,
-    image: `${SITE_URL}/img/white-desert-private-tour.webp`,
+    image: `${SITE_URL}/img/hero-white-desert-safari.webp`,
     touristType: ["Private groups", "Families", "Couples", "Corporate groups"],
     availableLanguage: ["English", "Arabic"],
     offers: {
@@ -97,7 +97,7 @@ export default async function PrivateDesertSafariPage() {
         ]}
       />
 
-      <GuideHero src="/img/white-desert-private-tour.webp" alt="Private desert safari Egypt — White Desert tour for private groups" h1={t("guide_private_h1")} path={PATH} />
+      <GuideHero src="/img/hero-white-desert-safari.webp" alt="Private desert safari Egypt — White Desert tour for private groups" h1={t("guide_private_h1")} path={PATH} />
 
       <div className={styles["guide-content"]}>
         <p>{t("guide_private_intro_p")}</p>

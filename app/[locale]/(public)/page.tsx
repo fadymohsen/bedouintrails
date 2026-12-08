@@ -231,7 +231,7 @@ export default async function HomePage() {
         />
         <a
           className={styles.tripadvisorLink}
-          href="https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html"
+          href="https://www.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html"
           target="_blank"
           rel="noopener noreferrer"
         >

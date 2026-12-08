@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { FaWhatsapp } from "react-icons/fa";
 import styles from "./whatsapp-float.module.scss";
 
@@ -48,8 +49,9 @@ function getRefCode(pathname: string): string {
 
 export default function WhatsAppFloat() {
   const pathname = usePathname();
+  const t = useTranslations();
   const ref = getRefCode(pathname);
-  const message = encodeURIComponent(`Hello, I'd like to inquire about your desert tours. Ref: ${ref}`);
+  const message = encodeURIComponent(`${t("whatsapp_inquiry")} Ref: ${ref}`);
   const href = `https://wa.me/${PHONE}?text=${message}`;
 
   function handleClick() {

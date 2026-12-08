@@ -53,14 +53,14 @@ export default function Footer() {
           <div className={styles.col}>
             <h5 className={styles.colTitle}>{t("contact_us")}</h5>
             <div className={styles.contactLinks}>
-              <a href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20desert%20tours.%20Ref%3A%20EN-CONTACT" target="_blank" rel="noopener noreferrer">
+              <a href={`https://wa.me/201002717380?text=${encodeURIComponent(t("whatsapp_inquiry"))}`} target="_blank" rel="noopener noreferrer">
                 <FaWhatsapp /> +20 10 02717380
               </a>
               <a href="mailto:info@bedouintrails.com">
                 <FaEnvelope /> info@bedouintrails.com
               </a>
               <a
-                href="https://www.google.com/maps?q=28.3458203,28.8724705&z=17&hl=en"
+                href="https://www.google.com/maps?q=30.0131,31.2089&z=17&hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -73,7 +73,7 @@ export default function Footer() {
         <div className={styles.socialIcons}>
           <a
             className={styles.socialButton}
-            href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20your%20desert%20tours.%20Ref%3A%20EN-CONTACT"
+            href={`https://wa.me/201002717380?text=${encodeURIComponent(t("whatsapp_inquiry"))}`}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
@@ -100,7 +100,7 @@ export default function Footer() {
           </a>
           <a
             className={styles.socialButton}
-            href="https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html"
+            href="https://www.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="TripAdvisor"

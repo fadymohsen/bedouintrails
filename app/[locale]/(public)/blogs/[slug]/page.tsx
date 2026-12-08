@@ -107,7 +107,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     url,
     image: blog.image ? `${SITE_URL}${getLocalFallbackImage(blog.image)}` : `${SITE_URL}/img/western-desert-hero.webp`,
     mainEntityOfPage: url,
-    author: { "@type": "Organization", name: "Bedouin Trails", url: SITE_URL },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails", url: SITE_URL },
     publisher: {
       "@type": "Organization",
       name: "Bedouin Trails",
@@ -116,6 +116,10 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     datePublished: blog.publishedAt?.toISOString() ?? blog.createdAt.toISOString(),
     dateModified: blog.updatedAt.toISOString(),
     inLanguage: locale,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", "h3", ".description > p:first-child"],
+    },
   };
 
   return (

@@ -143,7 +143,11 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
       numberOfItems: trip.duration,
       description: `${trip.duration} days from ${interfaceFrom} to ${interfaceTo}`,
     },
-    provider: { "@type": "TravelAgency", name: "Bedouin Trails", url: SITE_URL },
+    provider: { "@type": "TravelAgency", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails", url: SITE_URL },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", "h3"],
+    },
     offers: {
       "@type": "Offer",
       url,
@@ -199,7 +203,7 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
           <div className={styles.bookingCard}>
             <h2>{t("have_questions_about_trip")}</h2>
             <p>{t("contact_us_now")}</p>
-            <a target="_blank" href="https://wa.me/201002717380?text=Hello%2C%20I%27d%20like%20to%20inquire%20about%20this%20tour.%20Ref%3A%20EN-TOURS" className={styles.whatsappLink} rel="noopener noreferrer">
+            <a target="_blank" href={`https://wa.me/201002717380?text=${encodeURIComponent(t("whatsapp_inquiry_tour"))}`} className={styles.whatsappLink} rel="noopener noreferrer">
               <FaWhatsapp size={22} />
               <span>+20 10 02717380</span>
             </a>

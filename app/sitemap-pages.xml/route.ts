@@ -9,8 +9,11 @@ import {
   type SitemapEntry,
 } from "@/lib/sitemap-helpers";
 
-/** All public static pages — 31 paths × 9 locales = 279 URL entries. */
-const STATIC_PATHS = [
+/**
+ * Core site pages translated in all 9 locales.
+ * Guide pages are intentionally excluded from this list — they go in GUIDE_PATHS.
+ */
+const CORE_PATHS = [
   "/",
   "/about",
   "/journeys",
@@ -18,7 +21,14 @@ const STATIC_PATHS = [
   "/faq",
   "/contact",
   "/articles",
-  // Travel guide pages
+];
+
+/**
+ * Travel guide pages. Only EN and AR have complete translations.
+ * Other locales serve English fallback content and are excluded from the
+ * sitemap to avoid indexing duplicate/untranslated pages.
+ */
+const GUIDE_PATHS = [
   "/egypt-safari-tours",
   "/white-desert-egypt",
   "/white-desert-safari",
@@ -46,6 +56,9 @@ const STATIC_PATHS = [
   "/western-desert-egypt-guide",
   "/private-desert-safari-egypt",
 ];
+
+/** Locales with full guide page translations. */
+const GUIDE_LOCALES = ["en", "ar"] as const;
 
 // Stable lastModified per path — prevents every static page from appearing
 // as "just modified" on every crawl.
@@ -96,15 +109,22 @@ function priority(path: string): { priority: string; changefreq: string } {
 }
 
 export async function GET() {
-  const entries: SitemapEntry[] = STATIC_PATHS.map((path) => ({
+  const coreEntries: SitemapEntry[] = CORE_PATHS.map((path) => ({
     path,
     lastModified: new Date(LAST_MODIFIED[path] ?? "2026-07-26"),
     ...priority(path),
   }));
 
-  const urlBlocks = entries
-    .flatMap((entry) => locales.map((locale) => buildEntry(locale, entry)))
-    .join("\n");
+  const guideEntries: SitemapEntry[] = GUIDE_PATHS.map((path) => ({
+    path,
+    lastModified: new Date(LAST_MODIFIED[path] ?? "2026-07-26"),
+    ...priority(path),
+  }));
+
+  const urlBlocks = [
+    ...coreEntries.flatMap((entry) => locales.map((locale) => buildEntry(locale, entry))),
+    ...guideEntries.flatMap((entry) => GUIDE_LOCALES.map((locale) => buildEntry(locale, entry))),
+  ].join("\n");
 
   return new Response(wrapUrlset(urlBlocks), { headers: XML_HEADERS });
 }

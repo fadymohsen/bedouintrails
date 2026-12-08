@@ -55,10 +55,13 @@ export default async function BlackDesertPage() {
     image: `${SITE_URL}/img/hero-black-desert.webp`,
     geo: { "@type": "GeoCoordinates", latitude: "28.0", longitude: "28.7" },
     touristType: ["Adventure seekers", "Photographers", "Nature lovers"],
-    author: { "@type": "Organization", name: "Bedouin Trails" },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
     datePublished: "2025-01-15",
     dateModified: "2026-08-30",
-    sameAs: "https://en.wikipedia.org/wiki/Western_Desert_(Egypt)",
+    sameAs: [
+      "https://en.wikipedia.org/wiki/Black_Desert_(Egypt)",
+      "https://en.wikipedia.org/wiki/Western_Desert_(Egypt)",
+    ],
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
     inLanguage: locale,
   };

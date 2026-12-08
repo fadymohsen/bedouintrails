@@ -55,12 +55,13 @@ export default async function AboutPage() {
     url: `${SITE_URL}/${locale}/about`,
     mainEntity: {
       "@type": "TravelAgency",
+      "@id": `${SITE_URL}/#organization`,
       name: "Bedouin Trails",
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
       image: `${SITE_URL}/img/western-desert-hero.webp`,
       address: { "@type": "PostalAddress", addressCountry: "EG", addressLocality: "Giza", addressRegion: "Giza Governorate" },
-      geo: { "@type": "GeoCoordinates", latitude: 28.3458203, longitude: 28.8724705 },
+      geo: { "@type": "GeoCoordinates", latitude: 30.0131, longitude: 31.2089 },
       contactPoint: { "@type": "ContactPoint", telephone: "+20-10-02717380", contactType: "reservations", availableLanguage: ["English", "Arabic"] },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
@@ -78,7 +79,7 @@ export default async function AboutPage() {
       sameAs: [
         "https://www.instagram.com/bedouintrailseg",
         "https://www.facebook.com/bedouintrails",
-        "https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
+        "https://www.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
       ],
     },
     inLanguage: locale,

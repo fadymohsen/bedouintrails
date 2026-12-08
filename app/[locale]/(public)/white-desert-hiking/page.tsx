@@ -62,7 +62,7 @@ export default async function WhiteDesertHikingPage() {
         name: "Bedouin Trails",
         logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
       },
-      author: { "@type": "Organization", name: "Bedouin Trails" },
+      author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
       datePublished: "2026-09-19",
       dateModified: "2026-09-19",
       sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park",

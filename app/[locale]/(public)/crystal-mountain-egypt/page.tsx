@@ -54,7 +54,7 @@ export default async function CrystalMountainPage() {
     image: `${SITE_URL}/img/hero-crystal-mountain.webp`,
     geo: { "@type": "GeoCoordinates", latitude: "27.65", longitude: "28.3" },
     touristType: ["Nature lovers", "Photographers", "Adventure seekers"],
-    author: { "@type": "Organization", name: "Bedouin Trails" },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
     datePublished: "2025-01-15",
     sameAs: "https://en.wikipedia.org/wiki/Crystal_Mountain_(Egypt)",
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },

@@ -78,7 +78,7 @@ export default async function BlogsIndexPage() {
             datePublished: blog.publishedAt?.toISOString() ?? blog.createdAt?.toISOString(),
             dateModified: blog.updatedAt?.toISOString(),
             inLanguage: locale,
-            author: { "@type": "Organization", name: "Bedouin Trails" },
+            author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
           })),
         }
       : null;

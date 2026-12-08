@@ -50,13 +50,31 @@ export default async function DesertSafetyPage() {
         "@context": "https://schema.org", "@type": "Article",
         headline: t("guide_safety_h1"), description: t("guide_safety_meta_desc"),
         url, image: `${SITE_URL}/img/adventure4.webp`,
-        publisher: { "@type": "Organization", name: "Bedouin Trails", logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` } },
+        publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails", logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` } },
         mainEntityOfPage: url,
-        author: { "@type": "Organization", name: "Bedouin Trails" },
+        author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
         datePublished: "2025-01-15",
         dateModified: "2026-07-26",
         about: [{ "@type": "Place", name: "White Desert National Park", sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park" }],
         speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
+        inLanguage: locale,
+      }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: t("guide_safety_h1"),
+        description: t("guide_safety_meta_desc"),
+        image: `${SITE_URL}/img/adventure4.webp`,
+        step: [
+          { "@type": "HowToStep", name: t("guide_safety_sun_h2"), text: [1, 2, 3, 4].map((i) => t(`guide_safety_sun_${i}_bold` as Parameters<typeof t>[0])).join(". ") },
+          { "@type": "HowToStep", name: t("guide_safety_hydration_h2"), text: t("guide_safety_hydration_p") },
+          { "@type": "HowToStep", name: t("guide_safety_navigation_h2"), text: t("guide_safety_navigation_p") },
+          { "@type": "HowToStep", name: t("guide_safety_wildlife_h2"), text: t("guide_safety_wildlife_p") },
+          { "@type": "HowToStep", name: t("guide_safety_night_h2"), text: t("guide_safety_night_p") },
+          { "@type": "HowToStep", name: t("guide_safety_medical_h2"), text: t("guide_safety_medical_p") },
+          { "@type": "HowToStep", name: t("guide_safety_vehicle_h2"), text: t("guide_safety_vehicle_p") },
+          { "@type": "HowToStep", name: t("guide_safety_why_guide_h2"), text: t("guide_safety_why_guide_p") },
+        ],
         inLanguage: locale,
       }) }} />
       <Breadcrumbs

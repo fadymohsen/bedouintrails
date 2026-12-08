@@ -58,7 +58,7 @@ export default async function WhiteDesertSafariPage() {
       logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
     },
     mainEntityOfPage: url,
-    author: { "@type": "Organization", name: "Bedouin Trails" },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
     datePublished: "2026-08-08",
     dateModified: "2026-08-08",
     about: [{ "@type": "Place", name: "White Desert National Park", sameAs: "https://en.wikipedia.org/wiki/White_Desert_National_Park" }],

@@ -51,9 +51,9 @@ export default async function WesternDesertGuidePage() {
     description:
       "The ultimate guide to exploring Egypt's Western Desert including the White Desert, Black Desert, Bahariya Oasis, Siwa Oasis, and Jara Cave.",
     url,
-    publisher: { "@type": "Organization", name: "Bedouin Trails", url: SITE_URL },
+    publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails", url: SITE_URL },
     mainEntityOfPage: url,
-    author: { "@type": "Organization", name: "Bedouin Trails" },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
     datePublished: "2025-01-15",
     dateModified: "2026-07-26",
     about: [{ "@type": "Place", name: "Western Desert, Egypt", sameAs: "https://en.wikipedia.org/wiki/Western_Desert_(Egypt)" }],

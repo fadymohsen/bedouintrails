@@ -56,7 +56,7 @@ export default async function BahariyaOasisPage() {
     isAccessibleForFree: false,
     sameAs: "https://en.wikipedia.org/wiki/Bahariya_Oasis",
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "h2", "h3"] },
-    author: { "@type": "Organization", name: "Bedouin Trails" },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails" },
     datePublished: "2025-01-15",
     dateModified: "2026-08-30",
     inLanguage: locale,

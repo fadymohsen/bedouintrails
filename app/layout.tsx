@@ -16,14 +16,19 @@ const websiteJsonLd = {
   name: "Bedouin Trails",
   url: SITE_URL,
   potentialAction: {
-    "@type": "ReadAction",
-    target: [`${SITE_URL}/en/journeys`, `${SITE_URL}/en/articles`],
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/en/journeys?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
   },
 };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
+  "@id": `${SITE_URL}/#organization`,
   name: "Bedouin Trails",
   url: SITE_URL,
   logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
@@ -36,7 +41,7 @@ const organizationJsonLd = {
     addressLocality: "Giza",
     addressRegion: "Giza Governorate",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 28.3458203, longitude: 28.8724705 },
+  geo: { "@type": "GeoCoordinates", latitude: 30.0131, longitude: 31.2089 },
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+20-10-02717380",
@@ -85,7 +90,7 @@ const organizationJsonLd = {
   sameAs: [
     "https://www.instagram.com/bedouintrailseg",
     "https://www.facebook.com/bedouintrails",
-    "https://ar.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
+    "https://www.tripadvisor.com/Attraction_Review-g294202-d34391404-Reviews-Bedouin_Trails-Giza_Giza_Governorate.html",
   ],
 };
 
