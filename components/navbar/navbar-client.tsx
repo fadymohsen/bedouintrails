@@ -39,6 +39,7 @@ export default function NavbarClient({ user }: { user: NavbarUser }) {
     { path: "/about", label: t("about") },
     { path: "/journeys", label: t("journeys") },
     { path: "/articles", label: t("articles") },
+    { path: "/blogs", label: t("blogs") },
     { path: "/faq", label: t("faq") },
     { path: "/contact", label: t("contact") },
   ];
