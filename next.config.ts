@@ -90,6 +90,10 @@ const nextConfig: NextConfig = {
 
     // ── No-locale journey catch-alls (supplement existing :slug rule) ──
     { source: "/journeys/:id(\\d+)/:slug*", destination: "/en/journeys", permanent: true },
+
+    // ── /blogs listing → /articles (blogs detail pages /blogs/:slug stay) ─
+    { source: "/:locale/blogs", destination: "/:locale/articles", permanent: true },
+    { source: "/blogs", destination: "/en/articles", permanent: true },
   ],
   headers: async () => [
     {

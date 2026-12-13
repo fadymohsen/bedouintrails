@@ -29,7 +29,6 @@ export default function Footer() {
             <nav className={styles.footerMenu}>
               <Link href="/journeys">{t("safari_trips")}</Link>
               <Link href="/articles">{t("articles")}</Link>
-              <Link href="/blogs">{t("blogs")}</Link>
               <Link href="/faq">{t("faq")}</Link>
             </nav>
           </div>

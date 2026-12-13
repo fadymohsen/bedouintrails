@@ -335,6 +335,47 @@
   }
 }
 
+// ---- Pagination ----
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: fr.$gap-lg;
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 100px;
+  background: fr.$surface-2;
+  color: fr.$text-heading;
+  font-family: fr.$font-body;
+  font-size: fr.$body-small-size;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid hsla(0, 0%, 100%, 0.08);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: fr.$brand-primary;
+    border-color: fr.$brand-primary;
+    color: #fff;
+  }
+
+  &--active {
+    background: fr.$brand-primary;
+    border-color: fr.$brand-primary;
+    color: #fff;
+    pointer-events: none;
+  }
+}
+
 // ---- Read Next Banner ----
 .read-next-container {
   margin-top: 50px;

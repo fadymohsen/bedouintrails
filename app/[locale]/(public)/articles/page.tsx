@@ -16,6 +16,8 @@ import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/s
 
 export const revalidate = 3600;
 
+const PAGE_SIZE = 9;
+
 /* Hardcoded fallback used when DB is empty (first deploy before seeding) */
 const GUIDE_LINKS_FALLBACK = [
   { path: "/white-desert-tour-from-cairo", key: "guide_whitetour_breadcrumb", img: "/img/hero-white-desert-tour-cairo.webp" },
@@ -58,16 +60,48 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ArticlesPage() {
+export default async function ArticlesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page: pageParam } = await searchParams;
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations();
   const [blogs, dbGuides] = await Promise.all([listPublishedBlogs(), listVisibleTravelGuides()]);
   const url = `${SITE_URL}/${locale}/articles`;
 
-  // Use DB guides if available, otherwise fallback to hardcoded list
   const guides = dbGuides.length > 0
     ? dbGuides.map((g) => ({ path: g.path, key: g.translationKey, img: g.image ?? "/img/western-desert-hero.webp" }))
     : GUIDE_LINKS_FALLBACK;
+
+  type CardItem = { href: string; image: string; eyebrow: string; title: string; excerpt?: string };
+
+  const allItems: CardItem[] = [
+    ...blogs.map((blog, i) => {
+      const title = localize(blog.titleEn, blog.titleAr, locale, blog.titleI18n as Record<string, string> | null);
+      const excerpt =
+        localize(blog.excerptEn ?? "", blog.excerptAr, locale, blog.excerptI18n as Record<string, string> | null) ||
+        localize(blog.contentEn ?? "", blog.contentAr, locale, blog.contentI18n as Record<string, string> | null);
+      return {
+        href: `/blogs/${blog.slug}`,
+        image: blog.image ? getLocalFallbackImage(blog.image)! : `/img/adventure${i % 3 === 0 ? "" : i % 3 === 1 ? "1" : "3"}.webp`,
+        eyebrow: t("blogs"),
+        title,
+        excerpt: excerpt.replace(/<[^>]*>/g, "").slice(0, 140) + "...",
+      };
+    }),
+    ...guides.map((guide) => ({
+      href: guide.path,
+      image: guide.img,
+      eyebrow: t("travel_guides"),
+      title: t(guide.key as Parameters<typeof t>[0]),
+    })),
+  ];
+
+  const totalPages = Math.ceil(allItems.length / PAGE_SIZE);
+  const currentPage = Math.min(Math.max(1, Number(pageParam) || 1), totalPages || 1);
+  const pageItems = allItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const itemListJsonLd = {
     "@context": "https://schema.org",
@@ -76,21 +110,13 @@ export default async function ArticlesPage() {
     description: "Complete collection of Egypt desert travel guides, safari resources, and blog articles by Bedouin Trails.",
     inLanguage: locale,
     url,
-    numberOfItems: guides.length + blogs.length,
-    itemListElement: [
-      ...blogs.map((blog, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/${locale}/blogs/${blog.slug}`,
-        name: localize(blog.titleEn, blog.titleAr, locale, blog.titleI18n as Record<string, string> | null),
-      })),
-      ...guides.map((guide, i) => ({
-        "@type": "ListItem",
-        position: blogs.length + i + 1,
-        url: `${SITE_URL}/${locale}${guide.path}`,
-        name: t(guide.key as Parameters<typeof t>[0]),
-      })),
-    ],
+    numberOfItems: allItems.length,
+    itemListElement: allItems.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: item.href.startsWith("/blogs/") ? `${SITE_URL}/${locale}${item.href}` : `${SITE_URL}/${locale}${item.href}`,
+      name: item.title,
+    })),
   };
 
   return (
@@ -110,87 +136,51 @@ export default async function ArticlesPage() {
         backgroundPosition="center 60%"
       />
 
-      {/* ── Blog Articles ── */}
-      {blogs.length > 0 && (
-        <div className={styles["blogs-grid-container"]}>
-          <h2
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
-              color: "var(--text-heading)",
-              fontWeight: 400,
-              marginBottom: "32px",
-              textTransform: "uppercase",
-              letterSpacing: "0.04em",
-            }}
-          >
-            {t("articles_blogs_heading")}
-          </h2>
-          <div className={styles["blogs-grid"]}>
-            {blogs.map((blog, i) => {
-              const title = localize(blog.titleEn, blog.titleAr, locale, blog.titleI18n as Record<string, string> | null);
-              const excerpt =
-                localize(blog.excerptEn ?? "", blog.excerptAr, locale, blog.excerptI18n as Record<string, string> | null) ||
-                localize(blog.contentEn ?? "", blog.contentAr, locale, blog.contentI18n as Record<string, string> | null);
-              const cleanExcerpt = excerpt.replace(/<[^>]*>/g, "").slice(0, 140) + "...";
-
-              return (
-                <Link href={`/blogs/${blog.slug}`} key={blog.id} className={styles["blog-card"]}>
-                  <div className={styles["card-image-wrapper"]}>
-                    <SafeImage
-                      src={blog.image ? getLocalFallbackImage(blog.image) : `/img/adventure${i % 3 === 0 ? "" : i % 3 === 1 ? "1" : "3"}.webp`}
-                      alt={title}
-                      fill
-                      style={{ objectFit: "cover", objectPosition: "center 80%" }}
-                    />
-                  </div>
-                  <div className={styles["card-content"]}>
-                    <span className={styles.eyebrow}>{t("blogs")}</span>
-                    <h3>{title}</h3>
-                    <p>{cleanExcerpt}</p>
-                    <span className={styles["read-more-link"]}>{t("read_story") || "Read Story"} →</span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* ── Travel Guides ── */}
-      <div className={styles["blogs-grid-container"]} style={{ paddingTop: 0 }}>
-        <h2
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
-            color: "var(--text-heading)",
-            fontWeight: 400,
-            marginBottom: "32px",
-            textTransform: "uppercase",
-            letterSpacing: "0.04em",
-          }}
-        >
-          {t("articles_guides_heading")}
-        </h2>
+      <div className={styles["blogs-grid-container"]}>
         <div className={styles["blogs-grid"]}>
-          {guides.map((guide) => (
-            <Link href={guide.path} key={guide.path} className={styles["blog-card"]}>
+          {pageItems.map((item) => (
+            <Link href={item.href} key={item.href} className={styles["blog-card"]}>
               <div className={styles["card-image-wrapper"]}>
                 <SafeImage
-                  src={guide.img}
-                  alt={t(guide.key as Parameters<typeof t>[0])}
+                  src={item.image}
+                  alt={item.title}
                   fill
                   style={{ objectFit: "cover", objectPosition: "center 80%" }}
                 />
               </div>
               <div className={styles["card-content"]}>
-                <span className={styles.eyebrow}>{t("travel_guides")}</span>
-                <h3>{t(guide.key as Parameters<typeof t>[0])}</h3>
-                <span className={styles["read-more-link"]}>{t("read_story") || "Read Guide"} →</span>
+                <span className={styles.eyebrow}>{item.eyebrow}</span>
+                <h3>{item.title}</h3>
+                {item.excerpt && <p>{item.excerpt}</p>}
+                <span className={styles["read-more-link"]}>{t("read_story") || "Read Story"} →</span>
               </div>
             </Link>
           ))}
         </div>
+
+        {totalPages > 1 && (
+          <div className={styles.pagination}>
+            {currentPage > 1 && (
+              <Link href={`/articles?page=${currentPage - 1}`} className={styles["page-btn"]}>
+                ←
+              </Link>
+            )}
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <Link
+                key={p}
+                href={`/articles?page=${p}`}
+                className={`${styles["page-btn"]} ${p === currentPage ? styles["page-btn--active"] : ""}`}
+              >
+                {p}
+              </Link>
+            ))}
+            {currentPage < totalPages && (
+              <Link href={`/articles?page=${currentPage + 1}`} className={styles["page-btn"]}>
+                →
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
