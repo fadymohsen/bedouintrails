@@ -41,12 +41,6 @@ export default function Footer() {
               <Link href="/egypt-safari-tours">{t("guide_safaritours_breadcrumb")}</Link>
               <Link href="/bahariya-oasis">{t("guide_bahariya_breadcrumb")}</Link>
               <Link href="/black-desert-egypt">{t("guide_black_breadcrumb")}</Link>
-              <Link href="/desert-yoga-retreat">{t("guide_yoga_breadcrumb")}</Link>
-              <Link href="/multi-day-desert-trek">{t("guide_trek_breadcrumb")}</Link>
-              <Link href="/white-desert-safari">{t("guide_wdsafari_breadcrumb")}</Link>
-              <Link href="/white-desert-hiking">{t("guide_wdhike_breadcrumb")}</Link>
-              <Link href="/siwa-oasis-tour">{t("guide_siwa_breadcrumb")}</Link>
-              <Link href="/private-desert-safari-egypt">{t("guide_private_breadcrumb")}</Link>
             </nav>
           </div>
 
