@@ -3,7 +3,7 @@ import { neon } from '/Users/fadymohsen/Documents/[10] VELIQ/bedouintrails/node_
 const sql = neon(process.env.DATABASE_URL);
 
 const slug = 'siwa-oasis-or-white-desert-which-to-choose';
-const image = 'siwa-oasis-or-white-desert-which-to-choose.webp';
+const image = '/img/siwa-oasis-or-white-desert-which-to-choose.webp';
 
 const titleEn = `Siwa Oasis or the White Desert: Which Should You Choose With Limited Time?`;
 const titleAr = `واحة سيوة أم الصحراء البيضاء؟ كيف تختار إذا كان وقتك محدودًا`;
