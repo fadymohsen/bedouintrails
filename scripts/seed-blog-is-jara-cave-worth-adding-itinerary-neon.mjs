@@ -58,9 +58,7 @@ const EXCERPT_I18N = JSON.stringify({
 });
 
 // ── content ───────────────────────────────────────────────────────────────────
-const CONTENT_EN = `# Is Jara Cave Worth Adding to Your White Desert Itinerary?
-
-Add Jara Cave if seeing prehistoric rock engravings matters enough to set aside time for a separate desert leg. Bedouin Trails lists the cave in its three- and five-day programmes. If you have two days or mainly want open landscapes and a night at camp, keep the classic White Desert route. Confirm access, permits and the actual driving plan before booking.
+const CONTENT_EN = `Add Jara Cave if seeing prehistoric rock engravings matters enough to set aside time for a separate desert leg. Bedouin Trails lists the cave in its three- and five-day programmes. If you have two days or mainly want open landscapes and a night at camp, keep the classic White Desert route. Confirm access, permits and the actual driving plan before booking.
 
 This guide is the honest version: what the detour to Jara Cave actually involves, who it genuinely suits, and how to decide whether it belongs in your itinerary at all — or whether that extra day is better spent somewhere else in the Western Desert.
 
@@ -149,9 +147,7 @@ If you're planning a White Desert trip and weighing whether Jara Cave fits, talk
 
 [Ask about adding Jara Cave](https://bedouintrails.com/en/journeys/3-days-black-and-white-desert-jara-cave-camp)`;
 
-const CONTENT_AR = `# هل تستحق مغارة الجارة الإضافة إلى برنامج رحلتك في الصحراء البيضاء؟
-
-مغارة الجارة تستحق الإضافة لو النقوش الصخرية سبب مهم في اختيارك للرحلة وتقدر تخصص وقتًا لمسارها. بدوين تريلز بتعرضها ضمن برنامجي ثلاثة وخمسة أيام. لو عندك يومان وتركيزك على التخييم والتكوينات البيضاء، خليك في المسار المعتاد. قبل الحجز أكّد إمكانية الدخول والتصاريح ووقت التنقل في البرنامج المختار.
+const CONTENT_AR = `مغارة الجارة تستحق الإضافة لو النقوش الصخرية سبب مهم في اختيارك للرحلة وتقدر تخصص وقتًا لمسارها. بدوين تريلز بتعرضها ضمن برنامجي ثلاثة وخمسة أيام. لو عندك يومان وتركيزك على التخييم والتكوينات البيضاء، خليك في المسار المعتاد. قبل الحجز أكّد إمكانية الدخول والتصاريح ووقت التنقل في البرنامج المختار.
 
 هذا الدليل يقدّم النسخة الصريحة: ما الذي تتضمنه فعليًا زيارة مغارة الجارة، ولمن تناسب هذه الزيارة حقًا، وكيف تقرر إن كانت تستحق مكانًا في برنامج رحلتك أصلًا — أم أن ذلك اليوم الإضافي من الأفضل أن يُقضى في مكان آخر بالصحراء الغربية.
 
@@ -241,9 +237,7 @@ const CONTENT_AR = `# هل تستحق مغارة الجارة الإضافة إ�
 [استفسر عن إضافة مغارة الجارة](https://bedouintrails.com/ar/journeys/3-days-black-and-white-desert-jara-cave-camp)`;
 
 const CONTENT_I18N = JSON.stringify({
-  fr: `# La grotte de Jara mérite-t-elle une place dans votre itinéraire au Désert Blanc ?
-
-Ajoutez la grotte de Jara si ses gravures préhistoriques justifient à vos yeux une étape à part. Bedouin Trails l'inscrit dans des circuits de trois et cinq jours. Si vous avez deux jours ou privilégiez le bivouac et les paysages, gardez le circuit classique du Désert Blanc. Faites confirmer l'accès, les autorisations et le trajet avant de réserver.
+  fr: `Ajoutez la grotte de Jara si ses gravures préhistoriques justifient à vos yeux une étape à part. Bedouin Trails l'inscrit dans des circuits de trois et cinq jours. Si vous avez deux jours ou privilégiez le bivouac et les paysages, gardez le circuit classique du Désert Blanc. Faites confirmer l'accès, les autorisations et le trajet avant de réserver.
 
 Ce guide se veut honnête : ce qu'implique réellement le détour par la grotte de Jara, à qui il convient vraiment, et comment décider s'il a sa place dans votre itinéraire — ou si cette journée supplémentaire serait mieux employée ailleurs dans le désert occidental.
 
@@ -322,9 +316,7 @@ Si vous préparez un voyage au Désert Blanc et que vous vous demandez si la gro
 
 [Se renseigner sur l'étape à Jara](https://bedouintrails.com/fr/journeys/3-days-black-and-white-desert-jara-cave-camp)`,
 
-  de: `# Lohnt sich die Jara-Höhle als Ergänzung zu Ihrer Weiße-Wüste-Route?
-
-Planen Sie die Jara-Höhle ein, wenn Ihnen die prähistorischen Felsgravuren einen eigenen Streckenabschnitt wert sind. Bedouin Trails führt sie im Drei- und im Fünftagesprogramm auf. Bei zwei Tagen oder wenn Landschaft und Camp im Vordergrund stehen, passt die klassische Route durch die Weiße Wüste besser. Lassen Sie Zugang, Genehmigungen und Fahrstrecke vorab bestätigen.
+  de: `Planen Sie die Jara-Höhle ein, wenn Ihnen die prähistorischen Felsgravuren einen eigenen Streckenabschnitt wert sind. Bedouin Trails führt sie im Drei- und im Fünftagesprogramm auf. Bei zwei Tagen oder wenn Landschaft und Camp im Vordergrund stehen, passt die klassische Route durch die Weiße Wüste besser. Lassen Sie Zugang, Genehmigungen und Fahrstrecke vorab bestätigen.
 
 Dieser Guide liefert die ehrliche Version: Was der Abstecher zur Jara-Höhle tatsächlich bedeutet, wem er wirklich entspricht, und wie Sie entscheiden, ob er überhaupt in Ihre Reiseroute gehört.
 
@@ -403,9 +395,7 @@ Wenn Sie eine Reise durch die Weiße Wüste planen und abwägen, ob die Jara-Hö
 
 [Abstecher zur Jara-Höhle anfragen](https://bedouintrails.com/de/journeys/3-days-black-and-white-desert-jara-cave-camp)`,
 
-  es: `# ¿Merece la pena añadir la Cueva de Jara a tu itinerario del Desierto Blanco?
-
-Añade la cueva de Jara si los grabados prehistóricos justifican dedicar tiempo a un tramo aparte. Bedouin Trails la incluye en itinerarios de tres y cinco días. Con dos días, o si buscas paisajes y una noche de acampada, conserva la ruta clásica del Desierto Blanco. Confirma el acceso, los permisos y los desplazamientos antes de reservar.
+  es: `Añade la cueva de Jara si los grabados prehistóricos justifican dedicar tiempo a un tramo aparte. Bedouin Trails la incluye en itinerarios de tres y cinco días. Con dos días, o si buscas paisajes y una noche de acampada, conserva la ruta clásica del Desierto Blanco. Confirma el acceso, los permisos y los desplazamientos antes de reservar.
 
 Esta guía es la versión honesta: lo que realmente implica el desvío a la Cueva de Jara, a quién le conviene de verdad, y cómo decidir si merece un lugar en tu itinerario.
 
@@ -484,9 +474,7 @@ Si estás planeando un viaje al Desierto Blanco y valorando si la Cueva de Jara 
 
 [Consulta por la visita a Jara](https://bedouintrails.com/es/journeys/3-days-black-and-white-desert-jara-cave-camp)`,
 
-  it: `# Vale la pena aggiungere la Grotta di Jara al tuo itinerario nel Deserto Bianco?
-
-Aggiungi la grotta di Jara se i suoi graffiti preistorici meritano una tappa dedicata. Bedouin Trails la indica nei programmi di tre e cinque giorni. Con due giorni, o se cerchi soprattutto il paesaggio e una notte al campo, scegli l'itinerario classico del Deserto Bianco. Verifica accesso, permessi e trasferimenti prima di prenotare.
+  it: `Aggiungi la grotta di Jara se i suoi graffiti preistorici meritano una tappa dedicata. Bedouin Trails la indica nei programmi di tre e cinque giorni. Con due giorni, o se cerchi soprattutto il paesaggio e una notte al campo, scegli l'itinerario classico del Deserto Bianco. Verifica accesso, permessi e trasferimenti prima di prenotare.
 
 Questa guida è la versione onesta: cosa comporta realmente la deviazione verso la Grotta di Jara, a chi si addice davvero e come decidere se merita un posto nel tuo itinerario.
 
@@ -565,9 +553,7 @@ Se stai pianificando un viaggio nel Deserto Bianco e stai valutando se la Grotta
 
 [Chiedi informazioni sulla tappa a Jara](https://bedouintrails.com/it/journeys/3-days-black-and-white-desert-jara-cave-camp)`,
 
-  nl: `# Is de Jara-grot de moeite waard om toe te voegen aan je Witte Woestijn-route?
-
-Voeg de Jara-grot toe als je voor prehistorische rotsgravures graag een apart deel van je woestijntocht inplant. Bedouin Trails vermeldt de grot in de drie- en vijfdaagse programma's. Heb je twee dagen of kom je vooral om te kamperen en het landschap te zien, kies dan de klassieke route. Controleer toegang, vergunningen en rijtijden voor je boekt.
+  nl: `Voeg de Jara-grot toe als je voor prehistorische rotsgravures graag een apart deel van je woestijntocht inplant. Bedouin Trails vermeldt de grot in de drie- en vijfdaagse programma's. Heb je twee dagen of kom je vooral om te kamperen en het landschap te zien, kies dan de klassieke route. Controleer toegang, vergunningen en rijtijden voor je boekt.
 
 Deze gids is de eerlijke versie: wat de omweg naar de Jara-grot werkelijk inhoudt, voor wie hij echt geschikt is, en hoe je bepaalt of hij thuishoort in je reisroute.
 
@@ -646,9 +632,7 @@ Als je een reis naar de Witte Woestijn plant en overweegt of de Jara-grot erbij 
 
 [Vraag naar de extra etappe bij Jara](https://bedouintrails.com/nl/journeys/3-days-black-and-white-desert-jara-cave-camp)`,
 
-  pt: `# Vale a pena adicionar a Caverna de Jara ao seu itinerário no Deserto Branco?
-
-Inclua a Caverna de Jara se as gravuras pré-históricas justificarem uma etapa à parte no seu roteiro. A Bedouin Trails lista a caverna em programas de três e cinco dias. Se você tem dois dias ou prioriza a paisagem e o acampamento, fique com o roteiro clássico. Confirme acesso, autorizações e trajeto antes de reservar.
+  pt: `Inclua a Caverna de Jara se as gravuras pré-históricas justificarem uma etapa à parte no seu roteiro. A Bedouin Trails lista a caverna em programas de três e cinco dias. Se você tem dois dias ou prioriza a paisagem e o acampamento, fique com o roteiro clássico. Confirme acesso, autorizações e trajeto antes de reservar.
 
 Este guia é a versão honesta: o que o desvio até à Caverna de Jara realmente implica, a quem convém de facto, e como decidir se merece um lugar no seu itinerário.
 
@@ -727,9 +711,7 @@ Se está a planear uma viagem ao Deserto Branco e a ponderar se a Caverna de Jar
 
 [Consulte sobre a visita à Caverna de Jara](https://bedouintrails.com/pt/journeys/3-days-black-and-white-desert-jara-cave-camp)`,
 
-  zh: `# 贾拉洞穴值得加入你的白沙漠行程吗？
-
-如果你很想看史前岩刻，而且愿意单独安排一段沙漠车程，可以考虑加入贾拉洞穴。Bedouin Trails 的三日和五日行程都列有该洞穴。如果只有两天，或者主要想看白色岩层和在营地过夜，经典白沙漠路线更合适。预订前要核实开放情况、许可和当天路线。
+  zh: `如果你很想看史前岩刻，而且愿意单独安排一段沙漠车程，可以考虑加入贾拉洞穴。Bedouin Trails 的三日和五日行程都列有该洞穴。如果只有两天，或者主要想看白色岩层和在营地过夜，经典白沙漠路线更合适。预订前要核实开放情况、许可和当天路线。
 
 这篇指南给出的是诚实的版本：前往贾拉洞穴的这段绕路究竟意味着什么，它真正适合谁，以及你该如何判断它是否值得出现在你的行程里。
 
