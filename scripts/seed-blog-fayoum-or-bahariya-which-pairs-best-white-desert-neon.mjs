@@ -64,9 +64,7 @@ const excerpt_i18n = JSON.stringify({
 });
 
 // ── Content EN ─────────────────────────────────────────────────────────────────
-const content_en = `# Fayoum or Bahariya: Which Oasis Pairs Best With a White Desert Safari?
-
-Choose Bahariya for a desert-focused trip of three days. Choose the four-day combination if Fayoum's lakes, village life or fossil history deserve a place in the trip. Fayoum is closer to Cairo, but the published four-day itinerary still starts through Bahariya. Compare the full route, not just the distance to the first oasis.
+const content_en = `Choose Bahariya for a desert-focused trip of three days. Choose the four-day combination if Fayoum's lakes, village life or fossil history deserve a place in the trip. Fayoum is closer to Cairo, but the published four-day itinerary still starts through Bahariya. Compare the full route, not just the distance to the first oasis.
 
 ## Quick comparison
 
@@ -142,9 +140,7 @@ If you're planning a White Desert safari and can't quite settle on Fayoum or Bah
 [Enquire about the desert itinerary](https://bedouintrails.com/en/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
 // ── Content AR ─────────────────────────────────────────────────────────────────
-const content_ar = `# الفيوم أم الواحات البحرية؟ أيهما يكمل رحلتك إلى الصحراء البيضاء بشكل أفضل
-
-اختار الواحات البحرية لو معاك ثلاثة أيام وهدفك الأساسي الصحراء السوداء والبيضاء والتخييم. ولو الفيوم ومحطاتها جزء أساسي من الرحلة، قارن برنامج الدمج لأربعة أيام. الفيوم أقرب إلى القاهرة، لكن برنامج الأربعة أيام المنشور يبدأ من القاهرة إلى الواحات البحرية. احسب وقت الرحلة كاملة قبل الاختيار.
+const content_ar = `اختار الواحات البحرية لو معاك ثلاثة أيام وهدفك الأساسي الصحراء السوداء والبيضاء والتخييم. ولو الفيوم ومحطاتها جزء أساسي من الرحلة، قارن برنامج الدمج لأربعة أيام. الفيوم أقرب إلى القاهرة، لكن برنامج الأربعة أيام المنشور يبدأ من القاهرة إلى الواحات البحرية. احسب وقت الرحلة كاملة قبل الاختيار.
 
 ## مقارنة سريعة بين المسارين
 
@@ -208,9 +204,7 @@ const content_ar = `# الفيوم أم الواحات البحرية؟ أيهم
 [استفسر عن برنامج الصحراء البيضاء](https://bedouintrails.com/ar/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
 // ── Content i18n ───────────────────────────────────────────────────────────────
-const content_fr = `# Fayoum ou Bahariya : quelle oasis associer à un safari dans le désert blanc ?
-
-Choisissez Bahariya pour trois jours centrés sur le désert et le bivouac. Privilégiez le circuit combiné de quatre jours si les paysages, les villages ou les fossiles du Fayoum font partie de vos priorités. Le Fayoum est plus proche du Caire, mais le circuit combiné publié commence aussi par Bahariya.
+const content_fr = `Choisissez Bahariya pour trois jours centrés sur le désert et le bivouac. Privilégiez le circuit combiné de quatre jours si les paysages, les villages ou les fossiles du Fayoum font partie de vos priorités. Le Fayoum est plus proche du Caire, mais le circuit combiné publié commence aussi par Bahariya.
 
 ## Comparaison rapide
 
@@ -271,9 +265,7 @@ Si vous préparez un safari dans le désert blanc et hésitez encore entre Fayou
 
 [Demander le programme du Désert Blanc](https://bedouintrails.com/fr/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
-const content_de = `# Fayoum oder Bahariya: Welche Oase passt am besten zu einer Safari in die Weiße Wüste?
-
-Wählen Sie Bahariya für drei Tage mit Schwerpunkt Wüstenlandschaft und Camp. Die viertägige Kombination passt, wenn der Fayoum mit Seen, Dörfern oder Fossilien ein eigenes Reiseziel ist. Der Fayoum liegt näher an Kairo, doch die veröffentlichte Vier-Tage-Tour beginnt ebenfalls über Bahariya.
+const content_de = `Wählen Sie Bahariya für drei Tage mit Schwerpunkt Wüstenlandschaft und Camp. Die viertägige Kombination passt, wenn der Fayoum mit Seen, Dörfern oder Fossilien ein eigenes Reiseziel ist. Der Fayoum liegt näher an Kairo, doch die veröffentlichte Vier-Tage-Tour beginnt ebenfalls über Bahariya.
 
 ## Routen im Überblick
 
@@ -334,9 +326,7 @@ Wenn Sie eine Safari in die Weiße Wüste planen und sich zwischen Fayoum und Ba
 
 [Tour durch die Weiße Wüste anfragen](https://bedouintrails.com/de/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
-const content_es = `# ¿Fayoum o Bahariya? Qué oasis combina mejor con un safari al Desierto Blanco
-
-Elige Bahariya para tres días centrados en el desierto y la acampada. El combinado de cuatro días encaja si también te interesan los lagos, pueblos o fósiles de Fayoum. Fayoum queda más cerca de El Cairo, pero el itinerario combinado publicado empieza también por Bahariya.
+const content_es = `Elige Bahariya para tres días centrados en el desierto y la acampada. El combinado de cuatro días encaja si también te interesan los lagos, pueblos o fósiles de Fayoum. Fayoum queda más cerca de El Cairo, pero el itinerario combinado publicado empieza también por Bahariya.
 
 ## Comparación rápida
 
@@ -397,9 +387,7 @@ Si estás planeando un safari al Desierto Blanco y no terminas de decidirte entr
 
 [Consulta por el itinerario del Desierto Blanco](https://bedouintrails.com/es/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
-const content_it = `# Fayoum o Bahariya: quale oasi abbinare meglio a un safari nel Deserto Bianco?
-
-Scegli Bahariya per tre giorni dedicati ai paesaggi del deserto e al campeggio. Il programma di quattro giorni è adatto se vuoi includere il Fayoum con laghi, villaggi o fossili. Il Fayoum è più vicino al Cairo, ma anche il tour combinato pubblicato inizia passando da Bahariya.
+const content_it = `Scegli Bahariya per tre giorni dedicati ai paesaggi del deserto e al campeggio. Il programma di quattro giorni è adatto se vuoi includere il Fayoum con laghi, villaggi o fossili. Il Fayoum è più vicino al Cairo, ma anche il tour combinato pubblicato inizia passando da Bahariya.
 
 ## Confronto in breve
 
@@ -460,9 +448,7 @@ Se state pianificando un safari nel Deserto Bianco e non riuscite a decidervi tr
 
 [Chiedi del programma nel Deserto Bianco](https://bedouintrails.com/it/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
-const content_nl = `# Fayoum of Bahariya: welke oase combineert het best met een Witte Woestijn-safari?
-
-Kies Bahariya als je drie dagen hebt en vooral voor woestijnlandschap en kamperen komt. De vierdaagse combinatie past wanneer je ook tijd wilt voor het meer, de dorpen of de fossielen van Fayoum. Fayoum ligt dichter bij Caïro, maar de gepubliceerde combinatieroute begint ook via Bahariya.
+const content_nl = `Kies Bahariya als je drie dagen hebt en vooral voor woestijnlandschap en kamperen komt. De vierdaagse combinatie past wanneer je ook tijd wilt voor het meer, de dorpen of de fossielen van Fayoum. Fayoum ligt dichter bij Caïro, maar de gepubliceerde combinatieroute begint ook via Bahariya.
 
 ## Routes in een oogopslag
 
@@ -523,9 +509,7 @@ Als je een safari naar de Witte Woestijn plant en niet goed kunt kiezen tussen F
 
 [Vraag naar de route door de Witte Woestijn](https://bedouintrails.com/nl/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
-const content_pt = `# Fayoum ou Bahariya: qual oásis combina melhor com um safári no Deserto Branco?
-
-Escolha Bahariya para três dias focados na paisagem do deserto e no acampamento. O combinado de quatro dias vale a comparação quando você quer conhecer os lagos, vilas ou fósseis de Fayoum. Fayoum fica mais perto do Cairo, mas o roteiro combinado publicado também começa por Bahariya.
+const content_pt = `Escolha Bahariya para três dias focados na paisagem do deserto e no acampamento. O combinado de quatro dias vale a comparação quando você quer conhecer os lagos, vilas ou fósseis de Fayoum. Fayoum fica mais perto do Cairo, mas o roteiro combinado publicado também começa por Bahariya.
 
 ## Comparação rápida
 
@@ -586,9 +570,7 @@ Se está a planear um safári ao Deserto Branco e não consegue decidir entre Fa
 
 [Consulte o roteiro do Deserto Branco](https://bedouintrails.com/pt/journeys/3-days-black-white-desert-bahariya-oasis-program)`;
 
-const content_zh = `# 法尤姆还是巴哈利亚？哪个绿洲最适合搭配白沙漠之旅
-
-如果从开罗出发只有三天，主要想看黑白沙漠和露营，优先考虑巴哈里亚。如果也想安排湖泊、村落或化石景点，可以比较四天的法尤姆组合。法尤姆离开罗更近，但公开的四日组合首日也先走巴哈里亚。
+const content_zh = `如果从开罗出发只有三天，主要想看黑白沙漠和露营，优先考虑巴哈里亚。如果也想安排湖泊、村落或化石景点，可以比较四天的法尤姆组合。法尤姆离开罗更近，但公开的四日组合首日也先走巴哈里亚。
 
 ## 路线对照
 

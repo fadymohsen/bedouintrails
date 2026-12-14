@@ -1,3 +1,4 @@
+import { marked } from "marked";
 import { Link } from "@/lib/i18n/navigation";
 import { localize } from "@/lib/i18n/localized";
 import { getLocalFallbackImage } from "@/lib/image-fallback";
@@ -47,7 +48,8 @@ export default function BlogLayout({
   t: (key: string) => string;
 }) {
   const currentTitle = localize(current.titleEn, current.titleAr, locale, current.titleI18n);
-  const currentContent = localize(current.contentEn, current.contentAr, locale, current.contentI18n);
+  const rawContent = localize(current.contentEn, current.contentAr, locale, current.contentI18n);
+  const currentContent = marked(rawContent, { async: false }) as string;
   const currentUrl = `${SITE_URL}/${locale}/blogs/${current.slug}`;
 
   // Find the next blog in the sequence
