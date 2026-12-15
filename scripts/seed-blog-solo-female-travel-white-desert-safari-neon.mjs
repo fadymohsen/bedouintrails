@@ -58,9 +58,7 @@ const EXCERPT_I18N = JSON.stringify({
 });
 
 // ── content ───────────────────────────────────────────────────────────────────
-const CONTENT_EN = `# White Desert Safari for Solo Travellers: What to Check Before Booking
-
-Travelling solo to Egypt's White Desert means booking as one guest on a guided trip. Before paying, ask who will pick you up, whether the vehicle and camp are private or shared, where you will sleep, and how the team handles contact when mobile reception is limited. Check the travel advice for your dates and confirm permits and guide arrangements with the operator.
+const CONTENT_EN = `Travelling solo to Egypt's White Desert means booking as one guest on a guided trip. Before paying, ask who will pick you up, whether the vehicle and camp are private or shared, where you will sleep, and how the team handles contact when mobile reception is limited. Check the travel advice for your dates and confirm permits and guide arrangements with the operator.
 
 ## Booking details at a glance
 
@@ -150,9 +148,7 @@ Browse the programme and send your dates, pickup location and preferred setup to
 
 [Ask about booking for one guest](https://bedouintrails.com/en/journeys/2-days-black-white-desert-camping)`;
 
-const CONTENT_AR = `# السفر الفردي إلى الصحراء البيضاء: ماذا تؤكدين قبل الحجز؟
-
-يمكنك الاستفسار عن رحلة سفاري إلى الصحراء البيضاء لشخص واحد ضمن برنامج بصحبة مرشد. قبل الحجز، اسألي عن نقطة الاستلام من القاهرة، ونوع الرحلة الخاصة أو الجماعية، وترتيبات المبيت، وطريقة التواصل عند ضعف الشبكة. راجعي إرشادات السفر المحدثة وأكّدي مع المنظّم التصاريح والمسار قبل الدفع.
+const CONTENT_AR = `يمكنك الاستفسار عن رحلة سفاري إلى الصحراء البيضاء لشخص واحد ضمن برنامج بصحبة مرشد. قبل الحجز، اسألي عن نقطة الاستلام من القاهرة، ونوع الرحلة الخاصة أو الجماعية، وترتيبات المبيت، وطريقة التواصل عند ضعف الشبكة. راجعي إرشادات السفر المحدثة وأكّدي مع المنظّم التصاريح والمسار قبل الدفع.
 
 ## ملخص سريع قبل دفع قيمة الحجز
 
@@ -245,9 +241,7 @@ const CONTENT_AR = `# السفر الفردي إلى الصحراء البيضا
 [استفسري عن الحجز لشخص واحد](https://bedouintrails.com/ar/journeys/2-days-black-white-desert-camping)`;
 
 const CONTENT_I18N = JSON.stringify({
-  fr: `# Désert Blanc en solo : les points à vérifier avant de réserver
-
-Voyager en solo dans le Désert Blanc signifie réserver pour une personne sur un circuit avec guide. Avant de payer, confirmez la prise en charge, le format privé ou partagé, le couchage et la procédure de contact quand le réseau est limité. Consultez les conseils aux voyageurs et faites vérifier les autorisations et le trajet.
+  fr: `Voyager en solo dans le Désert Blanc signifie réserver pour une personne sur un circuit avec guide. Avant de payer, confirmez la prise en charge, le format privé ou partagé, le couchage et la procédure de contact quand le réseau est limité. Consultez les conseils aux voyageurs et faites vérifier les autorisations et le trajet.
 
 ## À vérifier en un coup d'œil
 
@@ -337,9 +331,7 @@ Indiquez vos dates, le lieu de prise en charge et la formule souhaitée. L'équi
 
 [Demander un devis pour une personne](https://bedouintrails.com/fr/journeys/2-days-black-white-desert-camping)`,
 
-  de: `# Allein in die Weiße Wüste: Was Sie vor der Buchung klären sollten
-
-Allein in die Weiße Wüste zu reisen bedeutet, für eine Person an einer geführten Tour teilzunehmen. Klären Sie vor der Zahlung Abholung, Mitreisende, Schlafplatz und die Kommunikation bei schwachem Empfang. Lesen Sie die aktuellen Reisehinweise und lassen Sie sich Route, Führung und Genehmigungen bestätigen.
+  de: `Allein in die Weiße Wüste zu reisen bedeutet, für eine Person an einer geführten Tour teilzunehmen. Klären Sie vor der Zahlung Abholung, Mitreisende, Schlafplatz und die Kommunikation bei schwachem Empfang. Lesen Sie die aktuellen Reisehinweise und lassen Sie sich Route, Führung und Genehmigungen bestätigen.
 
 ## Das Wichtigste vor der Buchung
 
@@ -429,9 +421,7 @@ Teilen Sie dem Team Ihren Termin, den Abholort und Ihre bevorzugte Reiseform mit
 
 [Angebot für eine Person anfragen](https://bedouintrails.com/de/journeys/2-days-black-white-desert-camping)`,
 
-  es: `# Viajar sola al Desierto Blanco: qué confirmar antes de reservar
-
-Viajar sola al Desierto Blanco significa reservar para una persona en una excursión con guía. Antes de pagar, confirma la recogida, si viajarás en grupo o en privado, dónde dormirás y cómo contactar con el equipo si hay poca cobertura. Consulta las recomendaciones vigentes y confirma los permisos y el recorrido.
+  es: `Viajar sola al Desierto Blanco significa reservar para una persona en una excursión con guía. Antes de pagar, confirma la recogida, si viajarás en grupo o en privado, dónde dormirás y cómo contactar con el equipo si hay poca cobertura. Consulta las recomendaciones vigentes y confirma los permisos y el recorrido.
 
 ## Datos de reserva de un vistazo
 
@@ -521,9 +511,7 @@ Indica la fecha, el lugar de recogida y el formato que prefieres. Pide que te co
 
 [Consulta para una persona](https://bedouintrails.com/es/journeys/2-days-black-white-desert-camping)`,
 
-  it: `# Viaggiare da sola nel Deserto Bianco: cosa verificare prima di prenotare
-
-Per visitare il Deserto Bianco da sola, chiedi una prenotazione per una persona su un itinerario con guida. Prima di pagare, chiarisci punto d'incontro, formula privata o condivisa, pernottamento e contatti nelle zone con poco segnale. Consulta le indicazioni di viaggio aggiornate e fai confermare percorso e permessi.
+  it: `Per visitare il Deserto Bianco da sola, chiedi una prenotazione per una persona su un itinerario con guida. Prima di pagare, chiarisci punto d'incontro, formula privata o condivisa, pernottamento e contatti nelle zone con poco segnale. Consulta le indicazioni di viaggio aggiornate e fai confermare percorso e permessi.
 
 ## Prima di prenotare, in breve
 
@@ -613,9 +601,7 @@ Invia la data, il punto d'incontro e la formula che preferisci. Chiedi conferma 
 
 [Chiedi un preventivo per una persona](https://bedouintrails.com/it/journeys/2-days-black-white-desert-camping)`,
 
-  nl: `# Alleen naar de Witte Woestijn: wat je vóór het boeken wilt weten
-
-Voor een soloreis naar de Witte Woestijn boek je als één reiziger een tocht met gids. Vraag vóór betaling naar de ophaalplek, de privé- of groepsopzet, je slaapplaats en hoe de begeleiders contact houden bij beperkt bereik. Check het actuele reisadvies en laat route, begeleiding en vergunningen bevestigen.
+  nl: `Voor een soloreis naar de Witte Woestijn boek je als één reiziger een tocht met gids. Vraag vóór betaling naar de ophaalplek, de privé- of groepsopzet, je slaapplaats en hoe de begeleiders contact houden bij beperkt bereik. Check het actuele reisadvies en laat route, begeleiding en vergunningen bevestigen.
 
 ## Boekingsgegevens in het kort
 
@@ -705,9 +691,7 @@ Stuur je datum, ophaaladres en voorkeur voor privé of gedeeld. Vraag om bevesti
 
 [Vraag een offerte voor één persoon](https://bedouintrails.com/nl/journeys/2-days-black-white-desert-camping)`,
 
-  pt: `# Viajar sozinha para o Deserto Branco: o que confirmar antes de reservar
-
-Para visitar o Deserto Branco por conta própria, peça uma reserva para uma pessoa em um roteiro com guia. Antes de pagar, confirme o embarque, se o passeio é privado ou compartilhado, a acomodação e como falar com a equipe onde o sinal é limitado. Consulte as orientações de viagem e confirme o trajeto e as autorizações.
+  pt: `Para visitar o Deserto Branco por conta própria, peça uma reserva para uma pessoa em um roteiro com guia. Antes de pagar, confirme o embarque, se o passeio é privado ou compartilhado, a acomodação e como falar com a equipe onde o sinal é limitado. Consulte as orientações de viagem e confirme o trajeto e as autorizações.
 
 ## Dados da reserva em resumo
 
@@ -797,9 +781,7 @@ Informe a data, o ponto de embarque e o formato que prefere. Solicite a confirma
 
 [Peça uma cotação para uma pessoa](https://bedouintrails.com/pt/journeys/2-days-black-white-desert-camping)`,
 
-  zh: `# 一个人去埃及白沙漠：预订前要确认什么？
-
-一个人去埃及白沙漠时，可以按一位旅客咨询带向导的行程。付款前先确认接车地点、包车或拼团、住宿安排，以及手机信号较弱时的联系方式。查看适用于自己的最新旅行提醒，并向旅行社核实路线、许可和向导安排。
+  zh: `一个人去埃及白沙漠时，可以按一位旅客咨询带向导的行程。付款前先确认接车地点、包车或拼团、住宿安排，以及手机信号较弱时的联系方式。查看适用于自己的最新旅行提醒，并向旅行社核实路线、许可和向导安排。
 
 ## 预订事项速览
 

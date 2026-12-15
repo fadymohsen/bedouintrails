@@ -22,18 +22,11 @@ const courierPrime = Courier_Prime({
 // Tanker/DM Sans/Courier Prime have no Arabic glyphs, so RTL locales swap all
 // three roles over to Cairo (see the --font-tanker/--font-dm-sans/--font-courier-prime
 // overrides below) instead of silently falling back to whatever system font the browser picks.
-// Split into two calls (one subset each) to satisfy Turbopack's single-subset constraint.
-const cairoAr = Cairo({
-  subsets: ["arabic"],
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-cairo",
   display: "swap",
-});
-const cairoLatin = Cairo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-cairo-latin",
 });
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
@@ -50,7 +43,7 @@ export default async function PublicLayout({ children }: { children: React.React
 
   return (
     <div
-      className={`site-public ${dmSans.variable} ${courierPrime.variable} ${cairoAr.variable} ${cairoLatin.variable}`}
+      className={`site-public ${dmSans.variable} ${courierPrime.variable} ${cairo.variable}`}
       style={fontVars}
     >
       <Navbar />
