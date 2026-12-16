@@ -26,7 +26,7 @@ import TripReviewForm from "@/components/trip-reviews/trip-review-form";
 import reviewStyles from "@/components/trip-reviews/trip-reviews.module.scss";
 import styles from "@/components/trip-detail/trip-detail.module.scss";
 
-import { SITE_URL, buildAlternates, ogLocale, ogAlternateLocales } from "@/lib/seo";
+import { SITE_URL, buildAlternates, getTripTranslatedLocales, ogLocale, ogAlternateLocales } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const traps = await prisma.trap.findMany({
@@ -55,6 +55,19 @@ export async function generateMetadata({
   if (!trip) return {};
 
   const locale = (await getLocale()) as Locale;
+  const translatedLocales = getTripTranslatedLocales(trip);
+
+  // This locale has no translation — consolidate with the EN page to avoid
+  // duplicate English content being indexed under a non-English locale URL.
+  if (!translatedLocales.includes(locale)) {
+    return {
+      title: `${trip.metaTitle || trip.nameEn} | Bedouin Trails`,
+      description: trip.metaDescription || trip.nameEn,
+      robots: { index: false, follow: false },
+      alternates: { canonical: `${SITE_URL}/en/journeys/${slug}` },
+    };
+  }
+
   const name = localize(trip.nameEn, trip.nameAr, locale, trip.nameI18n);
   const url = `${SITE_URL}/${locale}/journeys/${slug}`;
   const image = trip.galleries[0]?.image ?? `${SITE_URL}/img/western-desert-hero.webp`;
@@ -64,7 +77,7 @@ export async function generateMetadata({
     description:
       trip.metaDescription ||
       `${name} - ${localize(trip.interfaceFromEn, trip.interfaceFromAr, locale, trip.interfaceFromI18n)} → ${localize(trip.interfaceToEn, trip.interfaceToAr, locale, trip.interfaceToI18n)}. Book your spot now | Bedouin Trails`,
-    alternates: buildAlternates(`/journeys/${slug}`, locale),
+    alternates: buildAlternates(`/journeys/${slug}`, locale, translatedLocales),
     openGraph: {
       title: trip.metaTitle || name,
       description: trip.metaDescription || name,

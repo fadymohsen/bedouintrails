@@ -40,23 +40,24 @@ const nextConfig: NextConfig = {
     // ── Old /cardpage URLs ───────────────────────────────────────────────
     { source: "/cardpage/:id", destination: "/en/journeys", permanent: true },
 
-    // ── Old Framer ?article=ID blog URLs — per-ID mapping ────────────────
-    // Destination must be a different path so the query string carried over
-    // doesn't re-match the same source and loop (308-to-self GSC issue).
-    // No-locale variants (/:locale handled by middleware; /blogs caught here)
-    { source: "/blogs", has: [{ type: "query", key: "article", value: "3"  }], destination: "/en/blogs/white-desert-egypt-ultimate-guide",  permanent: true },
-    { source: "/blogs", has: [{ type: "query", key: "article", value: "4"  }], destination: "/en/blogs/bahariya-oasis-egypt-guide",           permanent: true },
-    { source: "/blogs", has: [{ type: "query", key: "article", value: "6"  }], destination: "/en/blogs/white-desert-camping-egypt",           permanent: true },
-    { source: "/blogs", has: [{ type: "query", key: "article", value: "7"  }], destination: "/en/blogs/what-to-pack-egypt-desert-safari",     permanent: true },
-    { source: "/blogs", has: [{ type: "query", key: "article", value: "8"  }], destination: "/en/blogs/best-time-visit-egypt-desert",         permanent: true },
-    { source: "/blogs", has: [{ type: "query", key: "article", value: "10" }], destination: "/en/blogs/how-to-plan-egypt-desert-safari",      permanent: true },
+    // ── Old Framer ?article=ID blog URLs — mapped to equivalent guide pages ─
+    // Original Framer slugs (white-desert-egypt-ultimate-guide, etc.) never
+    // existed in the current DB, so the old destinations were 301→404 chains.
+    // Each article ID now points to the nearest static guide page.
+    // No-locale variants (caught here before middleware adds /en/)
+    { source: "/blogs", has: [{ type: "query", key: "article", value: "3"  }], destination: "/en/white-desert-egypt",              permanent: true },
+    { source: "/blogs", has: [{ type: "query", key: "article", value: "4"  }], destination: "/en/bahariya-oasis",                  permanent: true },
+    { source: "/blogs", has: [{ type: "query", key: "article", value: "6"  }], destination: "/en/white-desert-camping",            permanent: true },
+    { source: "/blogs", has: [{ type: "query", key: "article", value: "7"  }], destination: "/en/what-to-pack-white-desert",       permanent: true },
+    { source: "/blogs", has: [{ type: "query", key: "article", value: "8"  }], destination: "/en/best-time-to-visit-white-desert", permanent: true },
+    { source: "/blogs", has: [{ type: "query", key: "article", value: "10" }], destination: "/en/egypt-safari-tours",              permanent: true },
     // Locale-prefixed variants
-    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "3"  }], destination: "/:locale/blogs/white-desert-egypt-ultimate-guide",  permanent: true },
-    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "4"  }], destination: "/:locale/blogs/bahariya-oasis-egypt-guide",           permanent: true },
-    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "6"  }], destination: "/:locale/blogs/white-desert-camping-egypt",           permanent: true },
-    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "7"  }], destination: "/:locale/blogs/what-to-pack-egypt-desert-safari",     permanent: true },
-    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "8"  }], destination: "/:locale/blogs/best-time-visit-egypt-desert",         permanent: true },
-    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "10" }], destination: "/:locale/blogs/how-to-plan-egypt-desert-safari",      permanent: true },
+    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "3"  }], destination: "/:locale/white-desert-egypt",              permanent: true },
+    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "4"  }], destination: "/:locale/bahariya-oasis",                  permanent: true },
+    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "6"  }], destination: "/:locale/white-desert-camping",            permanent: true },
+    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "7"  }], destination: "/:locale/what-to-pack-white-desert",       permanent: true },
+    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "8"  }], destination: "/:locale/best-time-to-visit-white-desert", permanent: true },
+    { source: "/:locale/blogs", has: [{ type: "query", key: "article", value: "10" }], destination: "/:locale/egypt-safari-tours",              permanent: true },
 
     // ── No-locale generic redirects (add /en/ prefix) ────────────────────
     { source: "/journeys/:slug", destination: "/en/journeys/:slug", permanent: true },

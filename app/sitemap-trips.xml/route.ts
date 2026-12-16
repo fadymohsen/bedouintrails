@@ -1,9 +1,8 @@
 export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
-import { locales } from "@/lib/i18n/config";
+import { getTripTranslatedLocales } from "@/lib/seo";
 import {
-  SITE_URL,
   buildEntry,
   wrapUrlset,
   toAbsoluteImageUrl,
@@ -24,6 +23,8 @@ export async function GET() {
     select: {
       slug: true,
       nameEn: true,
+      nameAr: true,
+      nameI18n: true,
       updatedAt: true,
       galleries: {
         take: 5, // limit to first 5 images per tour
@@ -34,27 +35,30 @@ export async function GET() {
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
   });
 
-  const entries: SitemapEntry[] = traps.map((trap) => {
-    const images: SitemapImage[] = trap.galleries
-      .map((g) => toAbsoluteImageUrl(g.image))
-      .filter((url): url is string => url !== null)
-      .map((url, i) => ({
-        url,
-        title: `${trap.nameEn}${i > 0 ? ` — photo ${i + 1}` : ""}`,
-        caption: `${trap.nameEn} — Bedouin Trails desert safari tour`,
-      }));
+  const urlBlocks = traps
+    .flatMap((trap) => {
+      const images: SitemapImage[] = trap.galleries
+        .map((g) => toAbsoluteImageUrl(g.image))
+        .filter((url): url is string => url !== null)
+        .map((url, i) => ({
+          url,
+          title: `${trap.nameEn}${i > 0 ? ` — photo ${i + 1}` : ""}`,
+          caption: `${trap.nameEn} — Bedouin Trails desert safari tour`,
+        }));
 
-    return {
-      path: `/journeys/${trap.slug}`,
-      lastModified: trap.updatedAt,
-      changefreq: "weekly",
-      priority: "0.9",
-      images,
-    };
-  });
+      const entry: SitemapEntry = {
+        path: `/journeys/${trap.slug}`,
+        lastModified: trap.updatedAt,
+        changefreq: "weekly",
+        priority: "0.9",
+        images,
+      };
 
-  const urlBlocks = entries
-    .flatMap((entry) => locales.map((locale) => buildEntry(locale, entry)))
+      // Only emit locale entries for locales that have translated trip content.
+      // Locales serving English fallback are excluded to avoid signalling
+      // duplicate content on non-English locale URLs.
+      return getTripTranslatedLocales(trap).map((locale) => buildEntry(locale, entry));
+    })
     .join("\n");
 
   return new Response(wrapUrlset(urlBlocks), { headers: XML_HEADERS });

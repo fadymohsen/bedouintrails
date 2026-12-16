@@ -22,6 +22,23 @@ export function getTranslatedLocales(blog: {
 }
 
 /**
+ * Returns every locale for which a trip has translated content.
+ * English is always included; Arabic requires a non-empty nameAr; all
+ * other locales require an entry in the nameI18n JSON object.
+ */
+export function getTripTranslatedLocales(trip: {
+  nameAr?: string | null;
+  nameI18n?: unknown;
+}): string[] {
+  return locales.filter((loc) => {
+    if (loc === "en") return true;
+    if (loc === "ar") return !!trip.nameAr;
+    const i18n = trip.nameI18n as Record<string, string> | null | undefined;
+    return !!(i18n?.[loc]);
+  });
+}
+
+/**
  * Builds the Next.js `alternates` metadata block.
  * Pass `includedLocales` to restrict hreflang to a subset (e.g. only
  * locales that have actual translated content for a blog post).

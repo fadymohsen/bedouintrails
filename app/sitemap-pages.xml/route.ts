@@ -17,10 +17,10 @@ const CORE_PATHS = [
   "/",
   "/about",
   "/journeys",
-  "/blogs",
   "/faq",
   "/contact",
   "/articles",
+  // "/blogs" intentionally omitted — /:locale/blogs redirects 301 to /:locale/articles
 ];
 
 /**
@@ -65,7 +65,6 @@ const GUIDE_LOCALES = ["en", "ar"] as const;
 const LAST_MODIFIED: Record<string, string> = {
   "/": "2026-12-04",
   "/journeys": "2026-12-04",
-  "/blogs": "2026-12-04",
   "/articles": "2026-12-04",
   "/about": "2026-08-24",
   "/contact": "2026-07-26",
@@ -100,7 +99,7 @@ const LAST_MODIFIED: Record<string, string> = {
 
 function priority(path: string): { priority: string; changefreq: string } {
   if (path === "/") return { priority: "1.0", changefreq: "daily" };
-  if (path === "/journeys" || path === "/blogs" || path === "/articles")
+  if (path === "/journeys" || path === "/articles")
     return { priority: "0.9", changefreq: "weekly" };
   if (path === "/about" || path === "/contact" || path === "/faq")
     return { priority: "0.7", changefreq: "monthly" };

@@ -80,7 +80,6 @@ ${tourList}
 
 - [All Tours](${SITE_URL}/en/journeys): Browse and filter all available desert safari tours
 - [Articles & Guides](${SITE_URL}/en/articles): All travel guides and blog posts
-- [Blog](${SITE_URL}/en/blogs): Desert travel stories, tips, and first-hand accounts
 - [FAQ](${SITE_URL}/en/faq): Frequently asked questions about desert safari tours
 - [About](${SITE_URL}/en/about): Company history, mission, and Bedouin heritage
 - [Contact](${SITE_URL}/en/contact): Book a tour or ask questions

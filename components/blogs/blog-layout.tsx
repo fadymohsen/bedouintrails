@@ -96,7 +96,7 @@ export default function BlogLayout({
       <Breadcrumbs
         items={[
           { name: "Home", url: `${SITE_URL}/${locale}` },
-          { name: "Blogs", url: `${SITE_URL}/${locale}/blogs` },
+          { name: "Articles", url: `${SITE_URL}/${locale}/articles` },
           { name: currentTitle, url: currentUrl },
         ]}
       />

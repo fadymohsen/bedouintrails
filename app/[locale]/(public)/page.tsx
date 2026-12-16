@@ -304,7 +304,7 @@ export default async function HomePage() {
         <div className={styles.journalSection}>
           <ScrollReveal className={styles.sectionHead}>
             <h2>{t("blogs")}</h2>
-            <Link href="/blogs" className={styles.sectionLink}>
+            <Link href="/articles" className={styles.sectionLink}>
               {t("read_more_articles")} <FaArrowRight size={13} />
             </Link>
           </ScrollReveal>
