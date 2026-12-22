@@ -77,6 +77,7 @@ export default async function JourneysPage() {
 
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("journeys"), item: `${SITE_URL}/${locale}/journeys` }] }) }} />
       <Breadcrumbs
         items={[
           { name: t("home"), url: `${SITE_URL}/${locale}` },

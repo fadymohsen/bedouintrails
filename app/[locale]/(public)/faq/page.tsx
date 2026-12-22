@@ -61,6 +61,7 @@ export default async function FaqPage() {
 
   return (
     <div className={styles.faq}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("faq"), item: `${SITE_URL}/${locale}/faq` }] }) }} />
       <Breadcrumbs
         items={[
           { name: t("home"), url: `${SITE_URL}/${locale}` },

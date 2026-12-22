@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations, getLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { FaFacebook, FaInstagram, FaWhatsapp, FaEnvelope } from "react-icons/fa";
+import Breadcrumbs from "@/components/breadcrumbs/breadcrumbs";
 import PageHero from "@/components/page-hero/page-hero";
 import ContactForm from "@/components/contact/contact-form";
 import styles from "@/components/contact/contact.module.scss";
@@ -48,7 +49,7 @@ export default async function ContactPage() {
       telephone: "+20-10-02717380",
       email: "info@bedouintrails.com",
       address: { "@type": "PostalAddress", addressCountry: "EG", addressLocality: "Giza", addressRegion: "Giza Governorate" },
-      geo: { "@type": "GeoCoordinates", latitude: 28.3458203, longitude: 28.8724705 },
+      geo: { "@type": "GeoCoordinates", latitude: 30.0131, longitude: 31.2089 },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -67,6 +68,13 @@ export default async function ContactPage() {
   return (
     <div className={styles.contactPage}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("contact"), item: `${SITE_URL}/${locale}/contact` }] }) }} />
+      <Breadcrumbs
+        items={[
+          { name: t("home"), url: `${SITE_URL}/${locale}` },
+          { name: t("contact"), url: `${SITE_URL}/${locale}/contact` },
+        ]}
+      />
       <PageHero title={t("contact_hero_title")} image="/img/hero-contact.webp" eyebrow={t("contact")} />
 
       <div className={styles.grid}>
