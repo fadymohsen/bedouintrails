@@ -81,6 +81,7 @@ export default async function JaraCavePage() {
         ]}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("breadcrumb_home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("guide_djara_breadcrumb"), item: url }] }) }} />
 
       <GuideHero src="/img/hero-jara-cave.webp" alt="Jara Cave prehistoric rock art Egypt Western Desert" h1={t("guide_djara_h1")} path={PATH} />
 

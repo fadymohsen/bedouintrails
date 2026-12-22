@@ -42,6 +42,8 @@ export default function JourneysFilterGrid({
   const [selectedDuration, setSelectedDuration] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
 
+  const hasActiveFilters = searchQuery !== "" || selectedDuration !== "" || selectedCategory !== "";
+
   const filtered = useMemo(() => {
     return trips.filter((trip) => {
       const matchesSearch =
@@ -75,8 +77,6 @@ export default function JourneysFilterGrid({
 
     return groups;
   }, [filtered, categories, selectedCategory, hasActiveFilters]);
-
-  const hasActiveFilters = searchQuery !== "" || selectedDuration !== "" || selectedCategory !== "";
 
   // Flagship cards shown in hero section above the filter bar (only when no active filter)
   const flagshipTrips = !hasActiveFilters

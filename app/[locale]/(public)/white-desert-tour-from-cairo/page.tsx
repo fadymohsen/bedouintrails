@@ -72,6 +72,7 @@ export default async function WhiteDesertTourPage() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [1, 2, 3, 4].map((i) => ({ "@type": "Question", name: t(`guide_whitetour_faq${i}_q`), acceptedAnswer: { "@type": "Answer", text: t(`guide_whitetour_faq${i}_a`) } })) }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("breadcrumb_home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("guide_whitetour_breadcrumb"), item: url }] }) }} />
 
       <GuideHero src="/img/hero-white-desert-tour-cairo.webp" alt="White Desert tour from Cairo Egypt" h1={t("guide_whitetour_h1")} path={PATH} />
 

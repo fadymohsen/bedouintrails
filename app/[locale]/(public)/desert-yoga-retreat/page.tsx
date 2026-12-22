@@ -72,6 +72,7 @@ export default async function DesertYogaRetreatPage() {
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [1, 2, 3, 4].map((i) => ({ "@type": "Question", name: t(`guide_yoga_faq${i}_q`), acceptedAnswer: { "@type": "Answer", text: t(`guide_yoga_faq${i}_a`) } })) }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("breadcrumb_home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("guide_yoga_breadcrumb"), item: url }] }) }} />
 
       <GuideHero src="/img/western-desert-hero.webp" alt="Desert yoga retreat Egypt White Desert" h1={t("guide_yoga_h1")} objectPosition="bottom center" path={PATH} />
 

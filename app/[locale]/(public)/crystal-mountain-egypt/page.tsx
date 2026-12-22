@@ -71,6 +71,7 @@ export default async function CrystalMountainPage() {
         ]}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("breadcrumb_home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("guide_crystal_breadcrumb"), item: url }] }) }} />
 
       <GuideHero src="/img/hero-crystal-mountain.webp" alt="Crystal Mountain Egypt quartz crystals Western Desert" h1={t("guide_crystal_h1")} objectPosition="center 40%" path={PATH} />
 

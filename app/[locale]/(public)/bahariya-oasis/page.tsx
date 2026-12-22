@@ -66,6 +66,7 @@ export default async function BahariyaOasisPage() {
     <div className={styles["guide-page"]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [1, 2, 3, 4].map((i) => ({ "@type": "Question", name: t(`guide_bahariya_faq${i}_q`), acceptedAnswer: { "@type": "Answer", text: t(`guide_bahariya_faq${i}_a`) } })) }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("breadcrumb_home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("guide_bahariya_breadcrumb"), item: url }] }) }} />
       <Breadcrumbs
         items={[
           { name: t("breadcrumb_home"), url: `${SITE_URL}/${locale}` },

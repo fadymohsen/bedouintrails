@@ -122,9 +122,36 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t("home"), item: `${SITE_URL}/${locale}` },
+      { "@type": "ListItem", position: 2, name: t("blogs"), item: `${SITE_URL}/${locale}/blogs` },
+      { "@type": "ListItem", position: 3, name: title, item: url },
+    ],
+  };
+
+  const faqJsonLd = blog.faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: blog.faqs.map((faq) => ({
+      "@type": "Question",
+      name: localize(faq.questionEn, faq.questionAr, locale, faq.questionI18n as Record<string, string> | null),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: localize(faq.answerEn, faq.answerAr, locale, faq.answerI18n as Record<string, string> | null),
+      },
+    })),
+  } : null;
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      )}
       <BlogLayout blogs={blogs} current={blog} locale={locale} t={t} />
       <RelatedTripsForBlog
         blogSlug={slug}

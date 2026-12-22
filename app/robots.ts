@@ -15,16 +15,18 @@ export default function robots(): MetadataRoute.Robots {
       // index the full site content.
       {
         userAgent: [
-          "GPTBot",          // OpenAI ChatGPT
-          "ChatGPT-User",    // OpenAI real-time browsing
-          "anthropic-ai",    // Anthropic Claude training
-          "ClaudeBot",       // Anthropic Claude browsing
-          "PerplexityBot",   // Perplexity AI
+          "GPTBot",             // OpenAI ChatGPT training
+          "ChatGPT-User",       // OpenAI real-time browsing
+          "OAI-SearchBot",      // OpenAI search indexing
+          "anthropic-ai",       // Anthropic Claude training
+          "ClaudeBot",          // Anthropic Claude browsing
+          "Claude-SearchBot",   // Anthropic Claude search indexing
+          "PerplexityBot",      // Perplexity AI
           "Googlebot-Extended", // Google Gemini / AI Overviews extended
           "Applebot-Extended",  // Apple Siri / Spotlight AI
-          "YouBot",          // You.com AI
-          "Amazonbot",       // Amazon Alexa AI
-          "cohere-ai",       // Cohere AI
+          "YouBot",             // You.com AI
+          "Amazonbot",          // Amazon Alexa AI
+          "cohere-ai",          // Cohere AI
         ],
         allow: "/",
         disallow: ["/admin", "/auth", "/api"],

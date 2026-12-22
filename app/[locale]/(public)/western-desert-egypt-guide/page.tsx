@@ -71,6 +71,7 @@ export default async function WesternDesertGuidePage() {
         ]}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("breadcrumb_home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("guide_western_breadcrumb"), item: url }] }) }} />
 
       <GuideHero src="/img/western-desert-hero.webp" alt="Western Desert Egypt guide landscape" h1={t("guide_western_h1")} path={PATH} />
 

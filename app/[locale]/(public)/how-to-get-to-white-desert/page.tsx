@@ -72,6 +72,7 @@ export default async function HowToGetTherePage() {
         })),
         inLanguage: locale,
       }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t("breadcrumb_home"), item: `${SITE_URL}/${locale}` }, { "@type": "ListItem", position: 2, name: t("guide_howto_breadcrumb"), item: url }] }) }} />
       <Breadcrumbs
         items={[
           { name: t("breadcrumb_home"), url: `${SITE_URL}/${locale}` },
