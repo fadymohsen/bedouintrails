@@ -7,6 +7,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bedouintrails.com"
 export const metadata: Metadata = {
   title: "Admin — Bedouin Trails",
   description: "Bedouin Trails admin dashboard",
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Bedouin Trails — Admin",
     description: "Explore. Connect. Experience. — Bedouin Trails Dashboard",
