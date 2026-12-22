@@ -272,7 +272,7 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
       </section>
       {relatedCards.length > 0 && (
         <div className={styles.relatedTripsSection}>
-          <h2>{t("related_trips_title") || "Related Trips"}</h2>
+          <h2>{t("related_trips_title")}</h2>
           <div className={styles.relatedGrid}>
             {relatedCards.map((card) => (
               <Card key={card.id} data={card} />
@@ -283,8 +283,8 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
       <RelatedBlogs
         tripSlug={slug}
         locale={locale}
-        heading={t("related_blogs_title") || "Travel Guides"}
-        ctaLabel={t("read_story") || "Read Story"}
+        heading={t("related_blogs_title")}
+        ctaLabel={t("read_story")}
       />
       <RelatedGuides guides={[
         { href: "/white-desert-safari", labelKey: "rg_white_safari" },

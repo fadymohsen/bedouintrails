@@ -147,7 +147,7 @@ export default function BlogLayout({
 
           {nextBlog && (
             <div className={styles["read-next-container"]}>
-              <span className={styles["next-label"]}>{t("read_next_story") || "Read Next Story"}</span>
+              <span className={styles["next-label"]}>{t("read_next_story")}</span>
               <Link href={`/blogs/${nextBlog.slug}`} className={styles["next-link"]}>
                 <h3>{nextTitle}</h3>
                 <span className={styles["arrow-icon"]}>→</span>

@@ -152,7 +152,7 @@ export default async function ArticlesPage({
                 <span className={styles.eyebrow}>{item.eyebrow}</span>
                 <h3>{item.title}</h3>
                 {item.excerpt && <p>{item.excerpt}</p>}
-                <span className={styles["read-more-link"]}>{t("read_story") || "Read Story"} →</span>
+                <span className={styles["read-more-link"]}>{t("read_story")} →</span>
               </div>
             </Link>
           ))}

@@ -156,8 +156,8 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
       <RelatedTripsForBlog
         blogSlug={slug}
         locale={locale}
-        heading={t("related_trips_title") || "Related Trips"}
-        ctaLabel={t("view_trip") || "View Trip"}
+        heading={t("related_trips_title")}
+        ctaLabel={t("view_trip")}
       />
       <RelatedGuides guides={[
         { href: "/white-desert-egypt", labelKey: "rg_white_desert" },

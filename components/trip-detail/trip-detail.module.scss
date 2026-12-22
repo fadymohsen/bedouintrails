@@ -353,9 +353,13 @@
             width: 100%;
             display: flex;
             align-items: stretch;
+            position: sticky;
+            top: 96px; // navbar (72px) + 24px gap
+            align-self: start;
 
             @media (max-width: 992px) {
                 order: 0;
+                position: static;
             }
         }
 

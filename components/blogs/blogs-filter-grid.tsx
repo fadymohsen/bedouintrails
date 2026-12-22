@@ -120,7 +120,7 @@ export default function BlogsFilterGrid({
                       <h3>{blog.title}</h3>
                       <p>{blog.excerpt}</p>
                       <span className={styles["read-more-link"]}>
-                        {t("read_story") || "Read Story"} →
+                        {t("read_story")} →
                       </span>
                     </div>
                   </Link>
