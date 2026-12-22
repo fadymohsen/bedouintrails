@@ -225,7 +225,7 @@ export default async function WesternDesertGuidePage() {
           { href: "/best-time-to-visit-white-desert", labelKey: "rg_besttime" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["5-days-hiking-program", "8-days-hiking-program", "8-days-egypt-adventure-journey"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_western_cta")}</p>

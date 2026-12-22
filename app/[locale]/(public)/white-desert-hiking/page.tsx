@@ -173,7 +173,7 @@ export default async function WhiteDesertHikingPage() {
           { href: "/desert-safety-guide", labelKey: "rg_safety" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Expeditions" ctaLabel="View Expedition" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["5-days-hiking-program", "8-days-hiking-program"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_wdhike_cta")}</p>

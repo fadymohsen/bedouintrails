@@ -126,7 +126,7 @@ export default async function TourCostPage() {
           { href: "/egypt-safari-tours", labelKey: "rg_safari_tours" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["5-days-hiking-program", "8-days-hiking-program"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_cost_cta")}</p>

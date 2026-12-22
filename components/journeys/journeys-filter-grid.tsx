@@ -91,7 +91,7 @@ export default function JourneysFilterGrid({
 
   return (
     <>
-      <PageHero title={t("journeys_title")} image="/journeys hero section.jpeg" eyebrow={t("journeys")} backgroundPosition="center" />
+      <PageHero title={t("journeys_title")} subtitle={t("journeys_hero_subtitle")} image="/journeys hero section.jpeg" eyebrow={t("journeys")} backgroundPosition="center" />
 
       {flagshipTrips.length > 0 && (
         <section className={styles.flagshipSection}>

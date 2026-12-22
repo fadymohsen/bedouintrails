@@ -144,7 +144,7 @@ export default async function CamelTrekPage() {
           { href: "/what-to-pack-white-desert", labelKey: "rg_packing" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" tripIds={[42, 43, 30]} />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["5-day-white-desert-camel-trekking-camping-expedition", "8-days-camel-program"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_camel_cta")}</p>

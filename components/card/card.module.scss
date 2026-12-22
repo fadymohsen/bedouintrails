@@ -120,6 +120,21 @@
   flex-direction: column;
 }
 
+.categoryChip {
+  display: inline-block;
+  font-family: fr.$font-accent;
+  font-size: fr.$accent-small-size;
+  font-weight: 600;
+  color: fr.$brand-primary;
+  background: rgba(233, 75, 23, 0.12);
+  border: 1px solid rgba(233, 75, 23, 0.25);
+  border-radius: l.$radius-pill;
+  padding: l.$space-1 l.$space-3;
+  margin-bottom: l.$space-2;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+}
+
 .description {
   font-family: fr.$font-body;
   font-size: fr.$body-small-size;

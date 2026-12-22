@@ -168,6 +168,7 @@
   "journey_description": "Embarque em uma jornada excepcional no coração do deserto",
   "journeys": "Jornadas",
   "journeys_title": "Aventuras do Deserto Ocidental",
+  "journeys_hero_subtitle": "Expedições no deserto artesanais pelo Deserto Branco do Egito, Oásis de Bahariya e além.",
   "language": "Idioma",
   "last_name": "Último Nome",
   "last_name_required": "Sobrenome é obrigatório",
@@ -1884,5 +1885,7 @@
   "view_all_guides": "Ver todos os guias →",
   "flagship_programs": "Programas Principais",
   "flagship_subtitle": "Nossas expedições no deserto de vários dias mais imersivas",
-  "featured": "Destaque"
+  "featured": "Destaque",
+  "featured_desert_tours": "Passeios no deserto em destaque",
+  "view_tour": "Ver tour"
 }

@@ -157,6 +157,7 @@
   "journey_description": "Embark on an exceptional journey into the heart of the desert",
   "journeys": "Journeys",
   "journeys_title": "Western Desert Adventures",
+  "journeys_hero_subtitle": "Handcrafted desert expeditions through Egypt's White Desert, Bahariya Oasis, and beyond.",
   "language": "Language",
   "last_name": "Last Name",
   "last_name_required": "Last name is required",
@@ -1880,5 +1881,7 @@
   "view_all_guides": "View all guides →",
   "flagship_programs": "Flagship Programs",
   "flagship_subtitle": "Our most immersive multi-day desert expeditions",
-  "featured": "Featured"
+  "featured": "Featured",
+  "featured_desert_tours": "Featured Desert Tours",
+  "view_tour": "View Tour"
 }

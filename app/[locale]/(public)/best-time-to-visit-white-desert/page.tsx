@@ -139,7 +139,7 @@ export default async function BestTimePage() {
           { href: "/stargazing-western-desert", labelKey: "rg_stargazing" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["5-days-hiking-program", "5-day-white-desert-camel-trekking-camping-expedition"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_besttime_cta")}</p>

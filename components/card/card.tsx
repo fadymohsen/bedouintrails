@@ -45,6 +45,11 @@ export default function Card({ data, href, featured }: CardProps) {
       </div>
 
       <div className={styles.infoSection}>
+        {data.category && (
+          <span className={styles.categoryChip}>
+            {t(`category_${data.category.replace(/-/g, "_")}`)}
+          </span>
+        )}
         {data.description && (
           <p className={styles.description}>{data.description}</p>
         )}

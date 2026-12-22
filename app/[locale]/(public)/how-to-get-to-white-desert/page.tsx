@@ -136,7 +136,7 @@ export default async function HowToGetTherePage() {
           { href: "/white-desert-tour-from-cairo", labelKey: "rg_white_tour" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["5-days-hiking-program", "5-day-white-desert-camel-trekking-camping-expedition"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_howto_cta")}</p>

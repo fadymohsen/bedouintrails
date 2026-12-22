@@ -125,7 +125,7 @@ export default async function EgyptSafariToursPage() {
           { href: "/camel-trek", labelKey: "rg_camel_trek" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["8-days-egypt-adventure-journey", "13-days-grand-egypt-desert-oases-journey", "8-days-hiking-program"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_safaritours_cta")}</p>

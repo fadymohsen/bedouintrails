@@ -162,7 +162,7 @@ export default async function SiwaOasisTourPage() {
           { href: "/best-time-to-visit-white-desert", labelKey: "rg_besttime" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["8-days-egypt-adventure-journey", "13-days-grand-egypt-desert-oases-journey"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_siwa_cta")}</p>

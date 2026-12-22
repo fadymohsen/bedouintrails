@@ -1474,6 +1474,7 @@
   "journey_description": "Ga op een uitzonderlijke reis naar het hart van de woestijn",
   "journeys": "Reizen",
   "journeys_title": "Westelijke Woestijn Avonturen",
+  "journeys_hero_subtitle": "Handgemaakte woestijnexpedities door de Witte Woestijn van Egypte, de Bahariya-Oase en verder.",
   "language": "Taal",
   "last_name": "Achternaam",
   "last_name_required": "Achternaam is verplicht",
@@ -1883,5 +1884,7 @@
   "view_all_guides": "Alle gidsen bekijken →",
   "flagship_programs": "Vlaggenschip Programma's",
   "flagship_subtitle": "Onze meest meeslepende meerdaagse woestijnexpedities",
-  "featured": "Uitgelicht"
+  "featured": "Uitgelicht",
+  "featured_desert_tours": "Uitgelichte woestijnreizen",
+  "view_tour": "Bekijk tour"
 }

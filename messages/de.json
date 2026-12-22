@@ -172,6 +172,7 @@
   "journey_description": "Begeben Sie sich auf eine außergewöhnliche Reise ins Herz der Wüste",
   "journeys": "Reisen",
   "journeys_title": "Abenteuer in der Westlichen Wüste",
+  "journeys_hero_subtitle": "Handverlesene Wüstenexpeditionen durch Ägyptens Weißes Wüste, die Bahariya-Oase und darüber hinaus.",
   "language": "Sprache",
   "last_name_required": "Nachname ist erforderlich",
   "latest_articles": "Neueste Artikel",
@@ -1884,5 +1885,7 @@
   "view_all_guides": "Alle Reiseführer anzeigen →",
   "flagship_programs": "Flaggschiff-Programme",
   "flagship_subtitle": "Unsere intensivsten mehrtägigen Wüstenexpeditionen",
-  "featured": "Empfohlen"
+  "featured": "Empfohlen",
+  "featured_desert_tours": "Ausgewählte Wüstentouren",
+  "view_tour": "Tour ansehen"
 }

@@ -12,10 +12,17 @@ interface RelatedTripsProps {
   ctaLabel: string;
   /** When provided, show only these specific trips (by ID) in order */
   tripIds?: number[];
+  /** When provided, show only these specific trips (by slug) in order */
+  slugs?: string[];
 }
 
-export default async function RelatedTrips({ locale, heading, ctaLabel, tripIds }: RelatedTripsProps) {
-  const traps = tripIds
+export default async function RelatedTrips({ locale, heading, ctaLabel, tripIds, slugs }: RelatedTripsProps) {
+  const traps = slugs
+    ? await prisma.trap.findMany({
+        where: { slug: { in: slugs }, status: "active" },
+        include: { galleries: { take: 1, orderBy: { id: "asc" } } },
+      })
+    : tripIds
     ? await prisma.trap.findMany({
         where: { id: { in: tripIds }, status: "active" },
         include: { galleries: { take: 1, orderBy: { id: "asc" } } },
@@ -27,8 +34,10 @@ export default async function RelatedTrips({ locale, heading, ctaLabel, tripIds 
         include: { galleries: { take: 1, orderBy: { id: "asc" } } },
       });
 
-  // Preserve tripIds order when specified, capped to 3
-  const ordered = tripIds
+  // Preserve specified order (slugs or ids), capped to 3
+  const ordered = slugs
+    ? (slugs.slice(0, 3).map((s) => traps.find((t) => t.slug === s)).filter(Boolean) as typeof traps)
+    : tripIds
     ? (tripIds.slice(0, 3).map((id) => traps.find((t) => t.id === id)).filter(Boolean) as typeof traps)
     : traps;
 

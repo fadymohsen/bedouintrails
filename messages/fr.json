@@ -1478,6 +1478,7 @@
   "journey_description": "Embarquez pour un voyage exceptionnel au cœur du désert",
   "journeys": "Voyages",
   "journeys_title": "Aventures du Désert Occidental",
+  "journeys_hero_subtitle": "Expéditions désertiques sur mesure à travers le Désert Blanc d'Égypte, l'Oasis de Bahariya et au-delà.",
   "language": "Langue",
   "last_name": "Nom",
   "last_name_required": "Le nom de famille est obligatoire",
@@ -1884,5 +1885,7 @@
   "view_all_guides": "Voir tous les guides →",
   "flagship_programs": "Programmes Phares",
   "flagship_subtitle": "Nos expéditions désertiques multi-jours les plus immersives",
-  "featured": "En vedette"
+  "featured": "En vedette",
+  "featured_desert_tours": "Tours du désert en vedette",
+  "view_tour": "Voir le tour"
 }

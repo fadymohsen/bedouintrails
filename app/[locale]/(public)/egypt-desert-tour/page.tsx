@@ -125,7 +125,7 @@ export default async function EgyptDesertTourPage() {
           { href: "/white-desert-tour-cost", labelKey: "rg_cost" },
         ]} />
 
-        <RelatedTrips locale={locale as Locale} heading="Featured Desert Tours" ctaLabel="View Tour" />
+        <RelatedTrips locale={locale as Locale} heading={t("featured_desert_tours")} ctaLabel={t("view_tour")} slugs={["5-days-hiking-program", "8-days-egypt-adventure-journey", "13-days-grand-egypt-desert-oases-journey"]} />
 
         <div className={styles["cta-section"]}>
           <p>{t("guide_edt_cta")}</p>

@@ -1477,6 +1477,7 @@
   "journey_description": "Embárcate en un viaje excepcional al corazón del desierto",
   "journeys": "Viajes",
   "journeys_title": "Aventuras del Desierto Occidental",
+  "journeys_hero_subtitle": "Expediciones desérticas artesanales por el Desierto Blanco de Egipto, el Oasis de Bahariya y más allá.",
   "language": "Idioma",
   "last_name": "Apellido",
   "last_name_required": "El apellido es obligatorio",
@@ -1883,5 +1884,7 @@
   "view_all_guides": "Ver todas las guías →",
   "flagship_programs": "Programas Insignia",
   "flagship_subtitle": "Nuestras expediciones al desierto más inmersivas de varios días",
-  "featured": "Destacado"
+  "featured": "Destacado",
+  "featured_desert_tours": "Tours al desierto destacados",
+  "view_tour": "Ver tour"
 }

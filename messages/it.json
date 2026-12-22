@@ -1477,6 +1477,7 @@
   "journey_description": "Intraprendi un viaggio straordinario nel cuore del deserto",
   "journeys": "Viaggi",
   "journeys_title": "Avventure del Deserto Occidentale",
+  "journeys_hero_subtitle": "Spedizioni nel deserto artigianali attraverso il Deserto Bianco d'Egitto, l'Oasi di Bahariya e oltre.",
   "language": "Lingua",
   "last_name": "Cognome",
   "last_name_required": "Il cognome è obbligatorio",
@@ -1883,5 +1884,7 @@
   "view_all_guides": "Vedi tutte le guide →",
   "flagship_programs": "Programmi di Punta",
   "flagship_subtitle": "Le nostre spedizioni desertiche multi-giorno più immersive",
-  "featured": "In evidenza"
+  "featured": "In evidenza",
+  "featured_desert_tours": "Tour nel deserto in evidenza",
+  "view_tour": "Vedi tour"
 }

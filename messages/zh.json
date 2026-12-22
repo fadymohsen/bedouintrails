@@ -1478,6 +1478,7 @@
   "journey_description": "踏上穿越沙漠心脏的非凡旅程",
   "journeys": "旅程",
   "journeys_title": "西部沙漠探险",
+  "journeys_hero_subtitle": "穿越埃及白沙漠、巴哈利亚绿洲及更远地方的精心打造沙漠探险之旅。",
   "language": "语言",
   "last_name": "姓氏",
   "last_name_required": "姓氏为必填项",
@@ -1884,5 +1885,7 @@
   "view_all_guides": "查看所有指南 →",
   "flagship_programs": "旗舰项目",
   "flagship_subtitle": "我们最具沉浸感的多日沙漠探险",
-  "featured": "精选"
+  "featured": "精选",
+  "featured_desert_tours": "精选沙漠游览",
+  "view_tour": "查看行程"
 }

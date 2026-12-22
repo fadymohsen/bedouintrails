@@ -1478,6 +1478,7 @@
   "journey_description": "انطلق في رحلة استثنائية داخل قلب الصحراء",
   "journeys": "الرحلات السياحية",
   "journeys_title": "مغامرات الصحراء الغربية",
+  "journeys_hero_subtitle": "رحلات صحراوية مصممة بعناية عبر الصحراء البيضاء وواحة البحرية وما بعدها.",
   "language": "اللغة",
   "last_name": "الاسم الأخير",
   "last_name_required": "حقل الاسم الأخير مطلوب",
@@ -1884,5 +1885,7 @@
   "view_all_guides": "عرض جميع الأدلة →",
   "flagship_programs": "البرامج المميزة",
   "flagship_subtitle": "أكثر رحلاتنا عمقاً وانغماساً في الصحراء",
-  "featured": "مميز"
+  "featured": "مميز",
+  "featured_desert_tours": "جولات صحراوية مميزة",
+  "view_tour": "عرض الجولة"
 }
