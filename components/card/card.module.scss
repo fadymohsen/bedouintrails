@@ -41,6 +41,22 @@
   }
 }
 
+.featuredBadge {
+  position: absolute;
+  top: l.$space-3;
+  inset-inline-end: l.$space-3;
+  background: fr.$brand-primary;
+  color: #fff;
+  font-family: fr.$font-accent;
+  font-size: fr.$accent-small-size;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: l.$space-1 l.$space-3;
+  border-radius: l.$radius-pill;
+  z-index: 10;
+}
+
 .ratingBadge {
   position: absolute;
   top: l.$space-3;

@@ -8,9 +8,10 @@ import styles from "./card.module.scss";
 type CardProps = {
   data: TripCardData;
   href?: string;
+  featured?: boolean;
 };
 
-export default function Card({ data, href }: CardProps) {
+export default function Card({ data, href, featured }: CardProps) {
   const t = useTranslations();
   if (!data) return null;
 
@@ -19,6 +20,9 @@ export default function Card({ data, href }: CardProps) {
   return (
     <Link href={targetHref} className={`${styles.safariCard} safari-card`}>
       <div className={styles.imageContainer}>
+        {featured && (
+          <div className={styles.featuredBadge}>{t("featured")}</div>
+        )}
         {data.rate > 0 && (
           <div className={styles.ratingBadge}>
             <span>

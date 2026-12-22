@@ -1,5 +1,58 @@
 @use "@/styles/framer-tokens" as fr;
 
+// ---- Flagship Programs Section ----
+.flagshipSection {
+  max-width: fr.$section-max-width;
+  margin: 0 auto;
+  padding: fr.$gap-xl 24px fr.$gap-lg;
+}
+
+.flagshipHeader {
+  text-align: center;
+  margin-bottom: fr.$gap-lg;
+}
+
+.flagshipTitle {
+  font-family: fr.$font-display;
+  font-size: fr.$h2-size;
+  line-height: fr.$h2-line;
+  color: fr.$text-heading;
+  font-weight: 400;
+  margin: 0 0 fr.$gap-sm;
+}
+
+.flagshipSubtitle {
+  font-family: fr.$font-body;
+  font-size: fr.$body-lead-size;
+  color: fr.$text-body-muted;
+  margin: 0;
+}
+
+.flagshipGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: fr.$gap-md;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Orange accent line above section title
+.flagshipTitle::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: fr.$brand-primary;
+  margin: fr.$gap-sm auto 0;
+  border-radius: 2px;
+}
+
 .filterBar {
   display: flex;
   justify-content: center;

@@ -18,6 +18,15 @@ const CATEGORY_ORDER = [
   "egypt-oases-discovery",
 ];
 
+const FLAGSHIP_SLUGS = [
+  "5-days-hiking-program",
+  "8-days-hiking-program",
+  "5-day-white-desert-camel-trekking-camping-expedition",
+  "8-days-camel-program",
+  "8-days-egypt-adventure-journey",
+  "13-days-grand-egypt-desert-oases-journey",
+];
+
 export default function JourneysFilterGrid({
   trips,
   durations,
@@ -44,25 +53,35 @@ export default function JourneysFilterGrid({
   }, [trips, searchQuery, selectedDuration, selectedCategory]);
 
   const grouped = useMemo(() => {
-    if (selectedCategory) return [{ category: selectedCategory, trips: filtered }];
+    // When no filter active, exclude flagships from regular grid (they appear in the hero section)
+    const baseTrips = hasActiveFilters
+      ? filtered
+      : filtered.filter((trip) => !FLAGSHIP_SLUGS.includes(trip.slug));
+
+    if (selectedCategory) return [{ category: selectedCategory, trips: baseTrips }];
 
     const groups: { category: string; trips: TripCardData[] }[] = [];
     const sorted = [...CATEGORY_ORDER].filter((c) => categories.includes(c));
 
     for (const cat of sorted) {
-      const catTrips = filtered.filter((trip) => trip.category === cat);
+      const catTrips = baseTrips.filter((trip) => trip.category === cat);
       if (catTrips.length > 0) groups.push({ category: cat, trips: catTrips });
     }
 
-    const uncategorized = filtered.filter(
+    const uncategorized = baseTrips.filter(
       (trip) => !trip.category || !sorted.includes(trip.category)
     );
     if (uncategorized.length > 0) groups.push({ category: "other", trips: uncategorized });
 
     return groups;
-  }, [filtered, categories, selectedCategory]);
+  }, [filtered, categories, selectedCategory, hasActiveFilters]);
 
   const hasActiveFilters = searchQuery !== "" || selectedDuration !== "" || selectedCategory !== "";
+
+  // Flagship cards shown in hero section above the filter bar (only when no active filter)
+  const flagshipTrips = !hasActiveFilters
+    ? FLAGSHIP_SLUGS.map((slug) => trips.find((t) => t.slug === slug)).filter(Boolean) as typeof trips
+    : [];
 
   function clearFilters() {
     setSearchQuery("");
@@ -73,6 +92,20 @@ export default function JourneysFilterGrid({
   return (
     <>
       <PageHero title={t("journeys_title")} image="/journeys hero section.jpeg" eyebrow={t("journeys")} backgroundPosition="center" />
+
+      {flagshipTrips.length > 0 && (
+        <section className={styles.flagshipSection}>
+          <div className={styles.flagshipHeader}>
+            <h2 className={styles.flagshipTitle}>{t("flagship_programs")}</h2>
+            <p className={styles.flagshipSubtitle}>{t("flagship_subtitle")}</p>
+          </div>
+          <div className={styles.flagshipGrid}>
+            {flagshipTrips.map((trip) => (
+              <Card key={trip.id} data={trip} featured />
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className={styles.filterBar}>
         <div className={styles.filter}>
