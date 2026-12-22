@@ -184,6 +184,17 @@ Additional Notes: ${formData.description || "None"}`;
         console.warn("Database order saving skipped/failed: ", dbErr);
       }
 
+      // Fire GTM lead event — once per successful submission
+      try {
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        (window as any).dataLayer.push({
+          event: "booking_request",
+          trip_name: tripName,
+          trip_id: selectedTripId,
+          guests: formData.numberOfAdults + formData.numberOfChildren,
+        });
+      } catch (_) { /* GTM not loaded */ }
+
       setBookingSummary({
         tripName,
         startDate: formData.startDate,
