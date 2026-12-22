@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { FaGlobe, FaTimes } from "react-icons/fa";
 import { useRouter, usePathname } from "@/lib/i18n/navigation";
 import { locales, type Locale } from "@/lib/i18n/config";
@@ -20,6 +20,7 @@ const LANGUAGE_META: Record<Locale, { nativeName: string; flag: string }> = {
 };
 
 export default function LanguageSwitcher() {
+  const t = useTranslations();
   const activeLocale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
