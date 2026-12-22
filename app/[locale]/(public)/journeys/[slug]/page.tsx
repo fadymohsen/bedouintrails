@@ -178,6 +178,16 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
             bestRating: 5,
             worstRating: 1,
           },
+          review: trip.reviews.slice(0, 5).map((r) => ({
+            "@type": "Review",
+            reviewRating: { "@type": "Rating", ratingValue: r.stars, bestRating: 5 },
+            author: {
+              "@type": "Person",
+              name: r.user ? `${r.user.firstName} ${r.user.lastName}`.trim() : (r.guestName ?? "Guest"),
+            },
+            reviewBody: r.comment ?? undefined,
+            datePublished: r.createdAt.toISOString().split("T")[0],
+          })),
         }
       : {}),
   };
