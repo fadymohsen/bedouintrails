@@ -114,6 +114,16 @@
   }
 }
 
+.footerViewAll {
+  margin-top: l.$space-1;
+  color: fr.$brand-primary !important;
+  font-size: fr.$body-small-size !important;
+
+  &:hover {
+    color: fr.$brand-primary-hovered !important;
+  }
+}
+
 .colTitle {
   font-family: fr.$font-display;
   font-size: fr.$h4-size;

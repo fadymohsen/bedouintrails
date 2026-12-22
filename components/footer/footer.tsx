@@ -40,6 +40,7 @@ export default function Footer() {
               <Link href="/egypt-safari-tours">{t("guide_safaritours_breadcrumb")}</Link>
               <Link href="/bahariya-oasis">{t("guide_bahariya_breadcrumb")}</Link>
               <Link href="/black-desert-egypt">{t("guide_black_breadcrumb")}</Link>
+              <Link href="/articles" className={styles.footerViewAll}>{t("view_all_guides")}</Link>
             </nav>
           </div>
 
@@ -103,7 +104,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.copyrights}>
-          <p>{t("terms_privacy")}</p>
+          <p>© {new Date().getFullYear()} Bedouin Trails · {t("terms_privacy")}</p>
         </div>
       </div>
     </footer>

@@ -331,6 +331,91 @@
   }
 }
 
+// ---- Guides mega-dropdown ----
+.navLinkGuides {
+  position: relative;
+
+  &:hover .guidesDropdown,
+  &:focus-within .guidesDropdown {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.guidesToggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: default;
+  user-select: none;
+}
+
+.guidesChevron {
+  font-size: 0.65em;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.2s ease;
+
+  .navLinkGuides:hover & {
+    transform: rotate(180deg);
+  }
+}
+
+.guidesDropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: fr.$surface-2;
+  border: 1px solid hsla(0, 0%, 100%, 0.1);
+  border-radius: fr.$radius;
+  padding: fr.$gap-sm;
+  min-width: 480px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 999;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+
+  // Bridge gap between trigger and panel so hover doesn't drop out
+  &::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+  }
+}
+
+.guidesDropdownItem {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-family: fr.$font-body;
+  font-size: fr.$body-small-size;
+  font-weight: 500;
+  color: fr.$link-unhovered;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &:hover {
+    background: fr.$surface-3;
+    color: fr.$text-heading;
+  }
+
+  &.active {
+    color: fr.$brand-primary;
+  }
+}
+
 .languageSwitcherWrap {
   position: relative;
   display: flex;

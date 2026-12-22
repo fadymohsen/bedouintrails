@@ -83,6 +83,18 @@ export default function NavbarClient({ user }: { user: NavbarUser }) {
             <Link href={link.path}>{link.label}</Link>
           </div>
         ))}
+        <div className={`${styles.navLink} ${styles.navLinkGuides} ${guideLinks.some((l) => isActive(l.path)) ? styles.active : ""}`}>
+          <span className={styles.guidesToggle}>
+            {t("travel_guides")} <span className={styles.guidesChevron}>▾</span>
+          </span>
+          <div className={styles.guidesDropdown}>
+            {guideLinks.map((link) => (
+              <Link key={link.path} href={link.path} className={`${styles.guidesDropdownItem} ${isActive(link.path) ? styles.active : ""}`}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className={styles.navDropdown} ref={dropdownRef}>
