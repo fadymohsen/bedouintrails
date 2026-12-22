@@ -182,6 +182,16 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
       : {}),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t("home"), item: `${SITE_URL}/${locale}` },
+      { "@type": "ListItem", position: 2, name: t("journeys"), item: `${SITE_URL}/${locale}/journeys` },
+      { "@type": "ListItem", position: 3, name, item: url },
+    ],
+  };
+
   return (
     <div className={styles.Card_page}>
       <Breadcrumbs
@@ -192,6 +202,7 @@ export default async function TripDetailPage({ params }: { params: Promise<{ slu
         ]}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
 
       <div className={styles.Carousel}>
         <TripHeroCarousel images={images} />

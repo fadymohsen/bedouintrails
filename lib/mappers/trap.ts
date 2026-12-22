@@ -17,6 +17,9 @@ type TrapLike = {
   interfaceToEn: string;
   interfaceToAr: string | null;
   interfaceToI18n?: I18nJson;
+  descriptionEn?: string | null;
+  descriptionAr?: string | null;
+  descriptionI18n?: I18nJson;
   duration: number;
   countPeople: number;
   category?: string | null;
@@ -28,6 +31,7 @@ export type TripCardData = {
   id: number;
   slug: string;
   name: string;
+  description: string | null;
   interfaceFrom: string;
   interfaceTo: string;
   duration: number;
@@ -42,6 +46,9 @@ export function mapTrapForCard(trap: TrapLike, locale: Locale): TripCardData {
     id: trap.id,
     slug: trap.slug,
     name: localize(trap.nameEn, trap.nameAr, locale, trap.nameI18n),
+    description: trap.descriptionEn || trap.descriptionAr
+      ? localize(trap.descriptionEn ?? "", trap.descriptionAr ?? "", locale, trap.descriptionI18n) || null
+      : null,
     interfaceFrom: localize(trap.interfaceFromEn, trap.interfaceFromAr, locale, trap.interfaceFromI18n),
     interfaceTo: localize(trap.interfaceToEn, trap.interfaceToAr, locale, trap.interfaceToI18n),
     duration: trap.duration,

@@ -45,6 +45,9 @@ export default function Card({ data, href, featured }: CardProps) {
       </div>
 
       <div className={styles.infoSection}>
+        {data.description && (
+          <p className={styles.description}>{data.description}</p>
+        )}
         <div className={styles.locationRow}>
           <div className={styles.locItem}>
             <span className={styles.date}>{t("destination_point")}</span>

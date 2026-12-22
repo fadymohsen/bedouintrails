@@ -120,6 +120,18 @@
   flex-direction: column;
 }
 
+.description {
+  font-family: fr.$font-body;
+  font-size: fr.$body-small-size;
+  line-height: fr.$body-small-line;
+  color: fr.$text-body-muted;
+  margin: 0 0 l.$space-3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .locationRow {
   display: flex;
   justify-content: space-between;

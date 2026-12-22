@@ -91,6 +91,52 @@
   }
 }
 
+.selectFilter {
+  padding: 0;
+  overflow: hidden;
+}
+
+.selectWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 44px 0 20px; // right padding reserves space for chevron
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid fr.$text-body-muted;
+    pointer-events: none;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: fr.$text-heading;
+    font-family: fr.$font-body;
+    font-size: fr.$body-small-size;
+    cursor: pointer;
+    padding: 0;
+    width: 100%;
+
+    option {
+      background: fr.$surface-3;
+      color: fr.$text-heading;
+    }
+  }
+}
+
 .searchBar {
   flex: 1;
   max-width: 320px;

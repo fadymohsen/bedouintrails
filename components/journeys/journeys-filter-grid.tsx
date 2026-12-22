@@ -108,25 +108,29 @@ export default function JourneysFilterGrid({
       )}
 
       <div className={styles.filterBar}>
-        <div className={styles.filter}>
-          <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
-            <option value="">{t("all_categories")}</option>
-            {CATEGORY_ORDER.filter((c) => categories.includes(c)).map((cat) => (
-              <option key={cat} value={cat}>
-                {t(`category_${cat.replace(/-/g, "_")}`)}
-              </option>
-            ))}
-          </select>
+        <div className={`${styles.filter} ${styles.selectFilter}`}>
+          <div className={styles.selectWrapper}>
+            <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+              <option value="">{t("all_categories")}</option>
+              {CATEGORY_ORDER.filter((c) => categories.includes(c)).map((cat) => (
+                <option key={cat} value={cat}>
+                  {t(`category_${cat.replace(/-/g, "_")}`)}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div className={styles.filter}>
-          <select value={selectedDuration} onChange={(e) => setSelectedDuration(e.target.value)}>
-            <option value="">{t("trip_duration")}</option>
-            {durations.map((duration) => (
-              <option key={duration} value={duration}>
-                {duration} {t("days")}
-              </option>
-            ))}
-          </select>
+        <div className={`${styles.filter} ${styles.selectFilter}`}>
+          <div className={styles.selectWrapper}>
+            <select value={selectedDuration} onChange={(e) => setSelectedDuration(e.target.value)}>
+              <option value="">{t("trip_duration")}</option>
+              {durations.map((duration) => (
+                <option key={duration} value={duration}>
+                  {duration} {t("days")}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
         <div className={`${styles.filter} ${styles.searchBar}`}>
           <IoSearchOutline className={styles.icon} />
