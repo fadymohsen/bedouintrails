@@ -20,7 +20,7 @@ export default function ReviewCarousel({ data }: { data: TestimonialData[] }) {
         autoplay={{
           delay: 0,
           disableOnInteraction: false,
-          pauseOnMouseEnter: false,
+          pauseOnMouseEnter: true,
           stopOnLastSlide: false,
         }}
         allowTouchMove

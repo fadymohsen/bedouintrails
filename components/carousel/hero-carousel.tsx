@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 import styles from "./carousel.module.scss";
 
@@ -29,21 +29,32 @@ type HeroCarouselProps = {
 export default function HeroCarousel({ slides, ctaHref = "/journeys", featuredTrip }: HeroCarouselProps) {
   const t = useTranslations();
   const [activeIndex, setActiveIndex] = useState(0);
+  const pausedRef = useRef(false);
 
   useEffect(() => {
     if (slides.length <= 1) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
+      if (!pausedRef.current) {
+        setActiveIndex((prev) => (prev + 1) % slides.length);
+      }
     }, 5000);
     return () => clearInterval(timer);
   }, [slides.length]);
 
   if (slides.length === 0) return null;
 
-  const active = slides[activeIndex];
+  function goTo(index: number) {
+    setActiveIndex((index + slides.length) % slides.length);
+  }
 
   return (
-    <div className={styles.heroContainer}>
+    <div
+      className={styles.heroContainer}
+      onMouseEnter={() => { pausedRef.current = true; }}
+      onMouseLeave={() => { pausedRef.current = false; }}
+      onFocus={() => { pausedRef.current = true; }}
+      onBlur={() => { pausedRef.current = false; }}
+    >
       <div className={styles.mainBg}>
         {slides.map((slide, index) => (
           <div
@@ -92,16 +103,32 @@ export default function HeroCarousel({ slides, ctaHref = "/journeys", featuredTr
       )}
 
       {slides.length > 1 && (
-        <div className={styles.heroDots}>
-          {slides.map((slide, index) => (
-            <button
-              key={index}
-              className={`${styles.heroDot} ${index === activeIndex ? styles.active : ""}`}
-              onClick={() => setActiveIndex(index)}
-              aria-label={slide.title || `Slide ${index + 1}`}
-            />
-          ))}
-        </div>
+        <>
+          <button
+            className={`${styles.heroArrow} ${styles.heroArrowPrev}`}
+            onClick={() => goTo(activeIndex - 1)}
+            aria-label={t("prev_slide")}
+          >
+            <FaChevronLeft size={18} />
+          </button>
+          <button
+            className={`${styles.heroArrow} ${styles.heroArrowNext}`}
+            onClick={() => goTo(activeIndex + 1)}
+            aria-label={t("next_slide")}
+          >
+            <FaChevronRight size={18} />
+          </button>
+          <div className={styles.heroDots}>
+            {slides.map((slide, index) => (
+              <button
+                key={index}
+                className={`${styles.heroDot} ${index === activeIndex ? styles.active : ""}`}
+                onClick={() => goTo(index)}
+                aria-label={slide.title || `Slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

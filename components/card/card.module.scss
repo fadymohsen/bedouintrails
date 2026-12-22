@@ -78,14 +78,13 @@
     padding: l.$space-4 l.$space-4 0;
   }
 
-  h2 {
+  h3 {
     font-family: fr.$font-display;
     font-size: fr.$h4-size;
     line-height: fr.$h4-line;
     font-weight: 400;
     color: fr.$text-heading;
     margin: 0;
-    // A fixed 72px min-height clipped longer titles instead of growing.
     // Two lines reserved, more allowed.
     min-height: calc(#{fr.$h4-line} * 2);
     display: flex;

@@ -47,8 +47,8 @@ export default function ContactForm() {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.formRow}>
-        <div>
-          <label htmlFor="contact-name" className="sr-only">{t("full_name")}</label>
+        <div className={styles.fieldGroup}>
+          <label htmlFor="contact-name" className={styles.fieldLabel}>{t("full_name")}</label>
           <input
             id="contact-name"
             type="text"
@@ -60,8 +60,8 @@ export default function ContactForm() {
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
           />
         </div>
-        <div>
-          <label htmlFor="contact-email" className="sr-only">{t("email_address")}</label>
+        <div className={styles.fieldGroup}>
+          <label htmlFor="contact-email" className={styles.fieldLabel}>{t("email_address")}</label>
           <input
             id="contact-email"
             type="email"
@@ -72,16 +72,20 @@ export default function ContactForm() {
           />
         </div>
       </div>
-      <label htmlFor="contact-phone" className="sr-only">{t("whatsapp_number")}</label>
-      <input
-        id="contact-phone"
-        type="tel"
-        placeholder={t("whatsapp_number")}
-        minLength={6}
-        maxLength={20}
-        value={form.phone}
-        onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-      />
+      <div className={styles.fieldGroup}>
+        <label htmlFor="contact-phone" className={styles.fieldLabel}>
+          {t("whatsapp_number")} <span className={styles.fieldOptional}>{t("optional")}</span>
+        </label>
+        <input
+          id="contact-phone"
+          type="tel"
+          placeholder={t("whatsapp_number")}
+          minLength={6}
+          maxLength={20}
+          value={form.phone}
+          onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+        />
+      </div>
       {/* Honeypot: hidden from people, tempting to bots. */}
       <input
         type="text"
@@ -93,17 +97,19 @@ export default function ContactForm() {
         value={website}
         onChange={(e) => setWebsite(e.target.value)}
       />
-      <label htmlFor="contact-message" className="sr-only">{t("your_message")}</label>
-      <textarea
-        id="contact-message"
-        placeholder={t("your_message")}
-        required
-        minLength={10}
-        maxLength={2000}
-        rows={6}
-        value={form.message}
-        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-      />
+      <div className={styles.fieldGroup}>
+        <label htmlFor="contact-message" className={styles.fieldLabel}>{t("your_message")}</label>
+        <textarea
+          id="contact-message"
+          placeholder={t("your_message")}
+          required
+          minLength={10}
+          maxLength={2000}
+          rows={6}
+          value={form.message}
+          onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+        />
+      </div>
       <button type="submit" className={styles.pillButton} disabled={status === "loading"}>
         {status === "loading" ? t("sending") : t("send_message")} <FaArrowRight size={13} />
       </button>

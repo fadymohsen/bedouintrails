@@ -37,7 +37,7 @@ export default function Card({ data, href }: CardProps) {
       </div>
 
       <div className={styles.titleBadge}>
-        <h2>{data.name}</h2>
+        <h3>{data.name}</h3>
       </div>
 
       <div className={styles.infoSection}>

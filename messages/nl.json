@@ -1873,5 +1873,11 @@
   "guide_private_cta": "Ready to book your private desert safari? Contact us on WhatsApp for a custom quote — we build your itinerary around you.",
   "guide_private_cta_button": "Get a Custom Quote",
   "whatsapp_inquiry": "Hallo, ik wil graag informeren naar uw woestijntours.",
-  "whatsapp_inquiry_tour": "Hallo, ik wil graag informeren naar deze tour."
+  "whatsapp_inquiry_tour": "Hallo, ik wil graag informeren naar deze tour.",
+  "select_language": "Taal selecteren",
+  "optional": "(Optioneel)",
+  "clear_filters": "Filters wissen",
+  "prev_slide": "Vorige dia",
+  "next_slide": "Volgende dia",
+  "explore_tours": "Tours verkennen"
 }

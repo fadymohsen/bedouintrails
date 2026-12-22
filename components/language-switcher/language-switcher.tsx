@@ -8,7 +8,7 @@ import { locales, type Locale } from "@/lib/i18n/config";
 import styles from "./language-switcher.module.scss";
 
 const LANGUAGE_META: Record<Locale, { nativeName: string; flag: string }> = {
-  ar: { nativeName: "العربية", flag: "sa" },
+  ar: { nativeName: "العربية", flag: "eg" },
   en: { nativeName: "English", flag: "gb" },
   pt: { nativeName: "Português", flag: "br" },
   zh: { nativeName: "中文", flag: "cn" },
@@ -58,7 +58,7 @@ export default function LanguageSwitcher() {
             <button className={styles.closeButton} onClick={() => setIsOpen(false)} aria-label="Close">
               <FaTimes />
             </button>
-            <h2>Select Language</h2>
+            <h2>{t("select_language")}</h2>
             <div className={styles.languageGrid}>
               {locales.map((code) => {
                 const meta = LANGUAGE_META[code];

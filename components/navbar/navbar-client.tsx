@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Link } from "@/lib/i18n/navigation";
 import { usePathname } from "@/lib/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { IoSettingsOutline } from "react-icons/io5";
 import { FaBars } from "react-icons/fa";
 import LanguageSwitcher from "@/components/language-switcher/language-switcher";
 import { isRtl, type Locale } from "@/lib/i18n/config";
@@ -18,6 +17,7 @@ export default function NavbarClient({ user }: { user: NavbarUser }) {
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,6 +33,14 @@ export default function NavbarClient({ user }: { user: NavbarUser }) {
   useEffect(() => {
     setDropdownOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 20);
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const navLinks = [
     { path: "/", label: t("home") },
@@ -57,13 +65,12 @@ export default function NavbarClient({ user }: { user: NavbarUser }) {
     { path: "/siwa-oasis-tour", label: t("guide_siwa_breadcrumb") },
   ];
 
-  const isActive = (path: string) => pathname === path;
-  const activeLink = navLinks.find((link) => isActive(link.path));
-  const activeLinkLabel = activeLink?.label ?? t("home");
+  const isActive = (path: string) =>
+    path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(path + "/");
   const navDirection = isRtl(locale) ? "rtl" : "ltr";
 
   return (
-    <header className={styles.navbar}>
+    <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
       <div className={styles.logo}>
         <Link href="/">
           <Image src="/img/logo.png" alt="Bedouin Trails" width={50} height={50} />
@@ -86,7 +93,6 @@ export default function NavbarClient({ user }: { user: NavbarUser }) {
         >
           <FaBars size={14} />
         </button>
-        <LanguageSwitcher />
         {dropdownOpen && (
           <div className={styles.navDropdown__menu} style={{ direction: navDirection }}>
             <div className={styles.navDropdown__menuHeader}>
@@ -129,15 +135,15 @@ export default function NavbarClient({ user }: { user: NavbarUser }) {
                 </div>
               ))}
             </div>
-
-            {/* Auth block and divider removed */}
           </div>
         )}
       </div>
 
       <div className={styles.profile}>
-        {/* Profile and login button actions hidden */}
         <LanguageSwitcher />
+        <Link href="/journeys" className={styles.ctaBtn}>
+          {t("explore_tours")}
+        </Link>
       </div>
     </header>
   );

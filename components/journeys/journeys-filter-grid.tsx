@@ -62,6 +62,14 @@ export default function JourneysFilterGrid({
     return groups;
   }, [filtered, categories, selectedCategory]);
 
+  const hasActiveFilters = searchQuery !== "" || selectedDuration !== "" || selectedCategory !== "";
+
+  function clearFilters() {
+    setSearchQuery("");
+    setSelectedDuration("");
+    setSelectedCategory("");
+  }
+
   return (
     <>
       <PageHero title={t("journeys_title")} image="/journeys hero section.jpeg" eyebrow={t("journeys")} backgroundPosition="center" />
@@ -96,6 +104,11 @@ export default function JourneysFilterGrid({
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
+        {hasActiveFilters && (
+          <button className={styles.clearFiltersBtn} onClick={clearFilters}>
+            {t("clear_filters")}
+          </button>
+        )}
       </div>
 
       <div dir={isRtl(locale) ? "rtl" : "ltr"}>
@@ -115,9 +128,12 @@ export default function JourneysFilterGrid({
             </section>
           ))
         ) : (
-          <div className={styles.cardsContainer}>
+          <div className={styles.categorySection}>
             <div className={styles.noResults}>
-              <h2>{t("no_results_found")}</h2>
+              <p className={styles.noResultsText}>{t("no_results_found")}</p>
+              <button className={styles.clearFiltersBtn} onClick={clearFilters}>
+                {t("clear_filters")}
+              </button>
             </div>
           </div>
         )}

@@ -1874,5 +1874,11 @@
   "rg_jara": "دليل كهف جارا مصر",
   "rg_private": "سفاري صحراء خاصة في مصر",
   "whatsapp_inquiry": "مرحباً، أود الاستفسار عن جولاتكم الصحراوية.",
-  "whatsapp_inquiry_tour": "مرحباً، أود الاستفسار عن هذه الجولة."
+  "whatsapp_inquiry_tour": "مرحباً، أود الاستفسار عن هذه الجولة.",
+  "select_language": "اختر اللغة",
+  "optional": "(اختياري)",
+  "clear_filters": "مسح الفلاتر",
+  "prev_slide": "الشريحة السابقة",
+  "next_slide": "الشريحة التالية",
+  "explore_tours": "استكشف الجولات"
 }

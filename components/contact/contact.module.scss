@@ -112,6 +112,29 @@
   gap: fr.$gap-sm;
 }
 
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-family: fr.$font-body;
+  font-size: fr.$body-small-size;
+  font-weight: 600;
+  color: fr.$text-body-muted;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fieldOptional {
+  font-weight: 400;
+  font-size: 12px;
+  color: fr.$text-body-muted;
+  opacity: 0.7;
+}
+
 .formRow {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -465,3 +465,29 @@
     }
   }
 }
+
+.faq-item {
+  margin-block-end: 20px;
+}
+
+.faq-question {
+  margin: 0 0 8px;
+}
+
+.article-byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: fr.$font-accent;
+  font-size: fr.$accent-small-size;
+  color: fr.$text-body-muted;
+  margin-block-end: 24px;
+
+  time {
+    font-style: normal;
+  }
+}
+
+.byline-sep {
+  opacity: 0.5;
+}

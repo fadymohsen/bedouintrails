@@ -95,8 +95,8 @@ export default function BlogLayout({
     <div className={styles["blogs-page"]}>
       <Breadcrumbs
         items={[
-          { name: "Home", url: `${SITE_URL}/${locale}` },
-          { name: "Articles", url: `${SITE_URL}/${locale}/articles` },
+          { name: t("home"), url: `${SITE_URL}/${locale}` },
+          { name: t("articles"), url: `${SITE_URL}/${locale}/articles` },
           { name: currentTitle, url: currentUrl },
         ]}
       />
@@ -119,6 +119,17 @@ export default function BlogLayout({
           </div>
           <div className={styles["article-text"]}>
             <h1>{currentTitle}</h1>
+            {(current.author || current.publishedAt) && (
+              <div className={styles["article-byline"]}>
+                {current.author && <span>{current.author}</span>}
+                {current.author && current.publishedAt && <span className={styles["byline-sep"]}>·</span>}
+                {current.publishedAt && (
+                  <time dateTime={new Date(current.publishedAt).toISOString()}>
+                    {new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric" }).format(new Date(current.publishedAt))}
+                  </time>
+                )}
+              </div>
+            )}
             <div className={styles.description} dangerouslySetInnerHTML={{ __html: currentContent }} />
           </div>
 
@@ -126,8 +137,8 @@ export default function BlogLayout({
             <div className={styles["article-text"]}>
               <h2>{t("faq")}</h2>
               {current.faqs.map((faq) => (
-                <div key={faq.id} style={{ marginBottom: 20 }}>
-                  <h3 style={{ margin: "0 0 8px" }}>{localize(faq.questionEn, faq.questionAr, locale, faq.questionI18n)}</h3>
+                <div key={faq.id} className={styles["faq-item"]}>
+                  <h3 className={styles["faq-question"]}>{localize(faq.questionEn, faq.questionAr, locale, faq.questionI18n)}</h3>
                   <p>{localize(faq.answerEn, faq.answerAr, locale, faq.answerI18n)}</p>
                 </div>
               ))}
