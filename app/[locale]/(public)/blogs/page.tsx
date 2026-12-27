@@ -67,6 +67,7 @@ export default async function BlogsIndexPage() {
           url: `${SITE_URL}/${locale}/blogs`,
           publisher: {
             "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
             name: "Bedouin Trails",
             logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
           },

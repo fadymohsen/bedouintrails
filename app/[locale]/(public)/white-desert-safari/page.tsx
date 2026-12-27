@@ -54,6 +54,7 @@ export default async function WhiteDesertSafariPage() {
     image: `${SITE_URL}/img/hero-white-desert-safari.webp`,
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Bedouin Trails",
       logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
     },

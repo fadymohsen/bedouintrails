@@ -59,6 +59,7 @@ export default async function WhiteDesertHikingPage() {
       address: { "@type": "PostalAddress", addressCountry: "EG", addressRegion: "New Valley Governorate" },
       provider: {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "Bedouin Trails",
         logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
       },

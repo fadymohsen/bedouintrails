@@ -110,6 +110,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Bedouin Trails", url: SITE_URL },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Bedouin Trails",
       logo: { "@type": "ImageObject", url: `${SITE_URL}/img/logo.png` },
     },

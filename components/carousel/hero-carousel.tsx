@@ -79,7 +79,7 @@ export default function HeroCarousel({ slides, ctaHref = "/journeys", featuredTr
         <div className={styles.contentStack}>
           {slides.map((slide, index) => (
             <div key={index} className={`${styles.contentItem} ${index === activeIndex ? styles.active : styles.exit}`}>
-              <h1>{slide.title}</h1>
+              <p className={styles.slideTitle}>{slide.title}</p>
               <p>{slide.description}</p>
             </div>
           ))}
