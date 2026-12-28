@@ -15,6 +15,7 @@ const TITLE_I18N = JSON.stringify({
   it: "Miraggi nel deserto spiegati: perché le strade asciutte sembrano bagnate",
   nl: "Woestijnmirages uitgelegd: waarom droge wegen er nat uitzien",
   pt: "Explicando as miragens no deserto: por que as estradas secas parecem molhadas",
+  zh: "沙漠海市蜃楼解析：为何干燥道路看起来湿润？",
 });
 
 // ── meta titles ───────────────────────────────────────────────────────────────
@@ -27,6 +28,7 @@ const META_TITLE_I18N = JSON.stringify({
   it: "Miraggi nel deserto spiegati: perché le strade asciutte sembrano bagnate | Bedouin Trails",
   nl: "Woestijnmirages uitgelegd: waarom droge wegen er nat uitzien | Bedouin Trails",
   pt: "Explicando as miragens no deserto: por que as estradas secas parecem molhadas | Bedouin Trails",
+  zh: "沙漠海市蜃楼解析 | Bedouin Trails",
 });
 
 // ── meta descriptions ─────────────────────────────────────────────────────────
@@ -39,6 +41,7 @@ const META_DESC_I18N = JSON.stringify({
   it: "Il miraggio del deserto è un vero e proprio effetto ottico. La luce che attraversa strati d'aria a temperature diverse si incurva e, in presenza di una bassa linea di vista, la luce proveniente dal cielo può sembrare provenire dal suolo.",
   nl: "Een woestijnmirage is een echt optisch effect. Licht dat door luchtlagen met verschillende temperaturen reist, buigt af, en vanuit een lage kijkhoek kan het lijken alsof het licht uit de lucht van de grond komt.",
   pt: "A miragem do deserto é um efeito ótico real. A luz que viaja através de camadas de ar com diferentes temperaturas se curva, e uma linha de visão baixa pode fazer com que a luz do céu pareça vir do chão.",
+  zh: "沙漠海市蜃楼是真实的光学现象。光线穿过温度不同的空气层时会发生弯曲，低视角可使来自天空的光线看起来像是从地面射出。",
 });
 
 // ── excerpts ──────────────────────────────────────────────────────────────────
@@ -51,6 +54,7 @@ const EXCERPT_I18N = JSON.stringify({
   it: "Il miraggio del deserto è un vero e proprio effetto ottico. La luce che attraversa strati d'aria a temperature diverse si incurva e, in presenza di una bassa linea di vista, la luce proveniente dal cielo può sembrare provenire dal suolo. Il risultato è il familiare luccichio blu o argenteo che ricorda l'acqua su una strada asciutta.",
   nl: "Een woestijnmirage is een echt optisch effect. Licht dat door luchtlagen met verschillende temperaturen reist, buigt af, en vanuit een lage kijkhoek kan het lijken alsof het licht uit de lucht van de grond komt. Het resultaat is de bekende blauwe of zilveren glinstering die lijkt op water op een droge weg.",
   pt: "A miragem do deserto é um efeito ótico real. A luz que viaja através de camadas de ar com diferentes temperaturas se curva, e uma linha de visão baixa pode fazer com que a luz do céu pareça vir do chão. O resultado é o familiar brilho azul ou prateado que se assemelha à água em uma estrada seca.",
+  zh: "沙漠海市蜃楼是真实的光学现象。光线穿过温度不同的空气层时会发生弯曲，低视角可使来自天空的光线看起来像是从地面射出。结果便是那片熟悉的蓝色或银色闪光，看起来宛如干燥道路上的积水。",
 });
 
 // ── content ───────────────────────────────────────────────────────────────────
@@ -534,6 +538,65 @@ Observe as pequenas mudanças no horizonte, assim como os grandes pontos de refe
 ## Fontes
 
 - [World Meteorological Organization — Mirage](https://cloudatlas.wmo.int/en/mirage.html)`,
+  zh: `沙漠海市蜃楼是真实的光学现象。光线穿过温度不同的空气层时会发生弯曲，低视角可使来自天空的光线看起来像是从地面射出。结果便是那片熟悉的蓝色或银色闪光，看起来宛如干燥道路上的积水。在从开罗前往巴哈里亚途中，或穿越埃及西部沙漠的开阔地带时，您可能从车窗中看到这一现象。这种景象可以拍摄记录，且会随您的移动而变化。以下是产生这一现象的原因、如何将其与其他沙漠效应区分开来，以及如何在不将普通观察变成绕路的情况下欣赏它。
+
+## 为何海市蜃楼看起来像水洼？
+
+空气具有折射率，描述了光线在其中传播的方式。当太阳加热道路或裸露地面时，紧贴地表的空气可能比稍高处的空气温度高得多。在正常大气压下，较热的空气通常密度较低，折射率也略低。穿过这一梯度的低角度光线会逐渐弯曲。在适当条件下，原本向下传播的光线可以弯回向上，射入您的眼睛。您看到的是沿弯曲路径传播的光线，但视觉系统将其解读为沿直线到达的光线。
+
+这种表观来源可能位于远处物体下方或贴近地面。如果光线来自天空中的明亮区域，道路看起来就像借用了天空的颜色。深色边缘可能看起来在其下方有第二个像。世界气象组织将这种典型的热面情况称为**下蜃景**，以图像的表观位置命名。这不需要任何液体反射。即使是普通的铺装道路，当地面条件和视角配合时，也能产生这种效果。
+
+## 热晃动、下蜃景与上蜃景
+
+热晃动是当冷热空气团混合时看到的波动。即使没有形成连贯的复像，远处的轮廓也可能看起来在颤抖。海市蜃楼可能包含这种波动，但更有用的线索是移位或倒置的像。寻找本应看到深色路面的地方出现的一条淡色天空，或车辆下方轮廓看起来拉伸或翻转的情形。由于路面、气流和距离的变化，这种效果在不同路段之间可能有所不同。
+
+在上蜃景中，表观像位于物体上方，或通常被地平线遮挡的物体可能看起来被抬高了。一种情况是冷空气层位于暖空气层下方，这种逆温现象可能发生在寒冷地表上方。旅行者有时将每一个奇怪的地平线图像都称为"法塔摩根那"。这个名称更适合用于具有多个拉伸或堆叠图像的复杂蜃景。对于沙漠热路上的移动光斑，下蜃景是更准确的描述。您可以欣赏这一景象，无需对每一个波纹进行分类。
+
+## 西部沙漠之旅的观赏地点
+
+开阔平坦的视野使几何形态更容易被注意到。通往巴哈里亚的铺装公路比白垩地貌之间的崎岖地面提供更多连续的线条供对比。从乘客一侧的车窗向外看，以远处的道路标志或低矮山脊的底部作为参照点。晴朗无风的时期可能使近地温度梯度更强，而云层、风或不平坦的地面可能使景象不那么清晰。阳光明媚的天气是观察的好理由，但绝不是必见蜃景的保证。
+
+请区分乘客观察和计划停车之间的区别。司机需要畅通的视野，路边拍照只在导游批准的适当停靠点才是选项。切勿要求司机因地平线上的闪光处而意外减速。在白沙漠保护区内，同样的规则适用于景观观赏。请跟随团队，在可进入的停靠点观察。短暂的光学现象完全可以在您所在的位置轻松欣赏。
+
+## 判断所见之物的简单方法
+
+从一个可以独立于热晃动识别的静止物体开始。地平线附近的山脊线或标志牌可以作为参照。然后看其正下方。如果在安全停靠时改变观察高度，明亮的光斑似乎移动或消失，这符合近地光路的特征。真实的水体在改变角度时仍是物理存在，尽管其反射和可见的岸线可能变化。在进行多次观察后对比，比单次判断更容易得出结论。
+
+拍摄实用照片时，保持普通地面和一个固定参照点在画面中。长焦镜头可以使效果更易看清，但过于紧凑的构图可能会遮挡解释性线索。如果空气在波动，可尝试短视频。如果透过车窗拍摄，车内反射可能具有误导性，尤其是来自亮色衣物或屏幕的反射。稍微移动相机，观察疑似晃动是否随反射移动，还是与远处景色保持关联。告诉观看者照片是透过玻璃拍摄的。
+
+## 为何效果随接近而变化？
+
+海市蜃楼取决于您的眼睛、热空气层以及提供光线的天空或景观部分之间的关系。随着车辆位置变化，向您发送光线的角度范围也随之改变。表观水洼可能看起来保持在相似距离，分裂成条状，或在坡面遮挡视线时消失。它的表现更像一个取决于您站立位置的图像，而非地图上固定点处的地物。
+
+这在沙漠中尤为重要，因为引人入胜的景象可能比实际方案更具说服力。银色光斑不应影响关于水源供应或行进方向的决定。即使地图上有真实的泉水或湖泊，也不代表可以抵达或水质适合饮用。携带与旅行社商定的用水安排，并遵循计划路线。如果您的兴趣在于摄影，询问哪些允许停靠点提供开阔视野，并让导游决定这些停靠点如何融入当天行程。
+
+## 常见问题
+
+### 两个人能看到同一个海市蜃楼吗？
+
+能。两个处于相似高度、朝向大致相同方向的观察者都能看到明亮的光斑或移位的像。站得更高的人可能获得不同的视角，车辆两侧相对的乘客可能沿不同方向看。这种差异是几何因素介入的线索之一。
+
+### 沙漠蜃景只出现在沙地上吗？
+
+不是。炎热的铺装道路、裸露的土地和海滩都能产生熟悉的下蜃景。重要的条件是适当的温度梯度和低视线角度。某些上蜃景在截然不同的环境中形成，包括在寒冷水面或积雪上方。
+
+### 蜃景值得专程停车吗？
+
+把它当作额外惊喜吧。行程中合理的停靠点即使没有光学效果出现也应有其价值。如果您正在规划首次旅行，告诉团队风景摄影和观察对您很重要，并询问哪些授权观景点适合您的时间安排。
+
+## 亲眼领略大地之美
+
+关注地平线上的细微变化，不只是宏伟地标。即使在没有任何蜃景的日子，从铺装路面过渡到深色山丘与淡白色白垩地貌，也为您提供了丰富的视觉对比。如果您希望在同一次旅行中兼顾白天观察和夜间露营体验，可咨询黑白沙漠露营路线。
+
+[查看两天露营行程](https://bedouintrails.com/zh/journeys/2-days-black-white-desert-camping)
+
+## 延伸阅读
+
+[阅读西部沙漠指南](https://bedouintrails.com/zh/western-desert-egypt-guide)
+
+## 参考资料
+
+- [世界气象组织 — 蜃景](https://cloudatlas.wmo.int/en/mirage.html)`,
 });
 
 // ── FAQs ──────────────────────────────────────────────────────────────────────
@@ -549,6 +612,7 @@ const faqs = [
       it: "È possibile che due persone vedano lo stesso miraggio?",
       nl: "Kunnen twee mensen dezelfde luchtspiegeling zien?",
       pt: "Duas pessoas podem ver a mesma miragem?",
+      zh: "两个人能看到同一个海市蜃楼吗？",
     }),
     answer_en: "Yes. Two observers at similar heights looking in roughly the same direction can both see the bright patch or displaced image. A person standing higher may get a different view, and passengers on opposite sides of a vehicle may be looking along different lines. That difference is one clue that geometry is involved.",
     answer_ar: "نعم. يمكن لشخصين يقفان على ارتفاعات متقاربة وينظران في الاتجاه نفسه تقريبًا أن يريا البقعة المضيئة أو الصورة المزاحة. قد يحصل شخص يقف على ارتفاع أعلى على رؤية مختلفة، وقد ينظر الركاب على جانبي السيارة المتقابلين على خطوط مختلفة. هذا الاختلاف دليل على وجود علاقة بالهندسة.",
@@ -559,6 +623,7 @@ const faqs = [
       it: "Sì. Due osservatori a un'altezza simile, che guardano più o meno nella stessa direzione, possono entrambi vedere la macchia luminosa o l'immagine spostata. Una persona che si trova più in alto potrebbe avere una visuale diversa, e i passeggeri sui lati opposti di un veicolo potrebbero guardare lungo linee diverse. Questa differenza è un indizio del fatto che la geometria è coinvolta.",
       nl: "Ja. Twee waarnemers op vergelijkbare hoogte die in ongeveer dezelfde richting kijken, kunnen allebei de heldere vlek of het vervormde beeld zien. Iemand die hoger staat, kan een ander beeld krijgen, en passagiers aan weerszijden van een voertuig kunnen in verschillende richtingen kijken. Dat verschil is een aanwijzing dat geometrie een rol speelt.",
       pt: "Sim. Dois observadores em alturas semelhantes, olhando aproximadamente na mesma direção, podem ver a mancha brilhante ou a imagem deslocada. Uma pessoa em um ponto mais alto pode ter uma visão diferente, e passageiros em lados opostos de um veículo podem estar olhando em direções diferentes. Essa diferença é uma pista de que a geometria está envolvida.",
+      zh: "能。两个处于相似高度、朝向大致相同方向的观察者都能看到明亮的光斑或移位的像。站得更高的人可能获得不同的视角，车辆两侧相对的乘客可能沿不同方向看。这种差异是几何因素介入的线索之一。",
     }),
   },
   {
@@ -572,6 +637,7 @@ const faqs = [
       it: "I miraggi nel deserto si limitano alla sabbia?",
       nl: "Zijn woestijnmirages beperkt tot zand?",
       pt: "As miragens no deserto se limitam à areia?",
+      zh: "沙漠蜃景只出现在沙地上吗？",
     }),
     answer_en: "No. A hot paved road, bare soil and a beach can all produce the familiar lower mirage. The important ingredients are a suitable gradient and a shallow line of sight. Some upper mirages form in very different settings, including over cold water or snow.",
     answer_ar: "لا. يمكن أن ينتج السراب السفلي المألوف عن طريق معبد ساخن، أو تربة جرداء، أو شاطئ. وتتمثل العناصر الأساسية في انحدار مناسب وخط رؤية ضحل. أما السراب العلوي فيتشكل في بيئات مختلفة تمامًا، بما في ذلك فوق المياه الباردة أو الثلج.",
@@ -582,6 +648,7 @@ const faqs = [
       it: "No. Una strada asfaltata e calda, un terreno nudo e una spiaggia possono tutti produrre il familiare miraggio inferiore. Gli ingredienti importanti sono una pendenza adeguata e una linea di vista poco profonda. Alcuni miraggi superiori si formano in contesti molto diversi, tra cui sopra l'acqua fredda o la neve.",
       nl: "Nee. Een hete, geasfalteerde weg, kale grond en een strand kunnen allemaal de bekende lage luchtspiegeling veroorzaken. De belangrijkste ingrediënten zijn een geschikte helling en een geringe zichtlijn. Sommige hoge luchtspiegelingen ontstaan in heel andere omstandigheden, bijvoorbeeld boven koud water of sneeuw.",
       pt: "Não. Uma estrada asfaltada quente, solo exposto e uma praia podem produzir a conhecida miragem inferior. Os ingredientes importantes são uma inclinação adequada e uma linha de visão rasa. Algumas miragens superiores se formam em ambientes muito diferentes, inclusive sobre água fria ou neve.",
+      zh: "不是。炎热的铺装道路、裸露的土地和海滩都能产生熟悉的下蜃景。重要的条件是适当的温度梯度和低视线角度。某些上蜃景在截然不同的环境中形成，包括在寒冷水面或积雪上方。",
     }),
   },
   {
@@ -595,6 +662,7 @@ const faqs = [
       it: "Vale la pena programmare una sosta per un miraggio?",
       nl: "Is een luchtspiegeling de moeite waard om een tussenstop voor in te plannen?",
       pt: "Vale a pena programar uma parada para ver uma miragem?",
+      zh: "蜃景值得专程停车吗？",
     }),
     answer_en: "Think of it as a bonus. The stop that makes sense on your itinerary should have value even if the optical effect never appears. If you are planning a first trip, tell the team that landscape photography and observation matter to you, and ask which authorized viewpoints fit the time you have.",
     answer_ar: "اعتبرها إضافة قيّمة. يجب أن تكون المحطة المناسبة في خط سير رحلتك ذات قيمة حتى لو لم يظهر التأثير البصري. إذا كنت تخطط لرحلة أولى، فأخبر الفريق أن تصوير المناظر الطبيعية ومراقبتها أمر مهم بالنسبة لك، واسأل عن نقاط المشاهدة المعتمدة التي تناسب الوقت المتاح لديك.",
@@ -605,6 +673,7 @@ const faqs = [
       it: "Consideratelo un bonus. La tappa che ha senso nel vostro itinerario dovrebbe avere valore anche se l'effetto ottico non si manifesta. Se state pianificando il vostro primo viaggio, dite al team che la fotografia paesaggistica e l'osservazione sono importanti per voi e chiedete quali punti panoramici autorizzati si adattano al tempo che avete a disposizione.",
       nl: "Zie het als een bonus. De stop die logisch in je reisschema past, moet waardevol zijn, zelfs als het visuele effect zich niet voordoet. Als je een eerste reis plant, vertel het team dan dat landschapsfotografie en -observatie belangrijk voor je zijn, en vraag welke officiële uitzichtpunten binnen je beschikbare tijd vallen.",
       pt: "Considere isso como um bônus. A parada que fizer sentido no seu roteiro deve ter valor, mesmo que o efeito visual não se manifeste. Se estiver planejando sua primeira viagem, diga à equipe que a fotografia e a observação da paisagem são importantes para você e pergunte quais mirantes autorizados se encaixam no tempo disponível.",
+      zh: "把它当作额外惊喜吧。行程中合理的停靠点即使没有光学效果出现也应有其价值。如果您正在规划首次旅行，告诉团队风景摄影和观察对您很重要，并询问哪些授权观景点适合您的时间安排。",
     }),
   },
 ];
